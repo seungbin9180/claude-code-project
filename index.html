@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko" data-tab="2"><head><meta charset="utf-8">
+<title>피아노 연습실</title>
+<meta name="claude:search" content="3D 손 모양을 보며 치는 피아노 연습 앱. 바른 손 자세, 스케일과 아르페지오 운지, 하논, 쉬운 곡, 코드톤·컴핑·재즈 라인, 코드표, 반주, 초견, 청음, 메트로놈, 연습 타이머.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9a3550">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/practice.css">
+</head><body>
+<header class="hd"><div class="hdi"><div class="hdt"><h1 id="pt">연습</h1><p id="ps"></p></div><div class="bkmini" id="bkmini" hidden><button id="bkmg" aria-label="반주 탭으로 가기">♪ <span id="bkmt"></span></button><button id="bkmp" aria-label="반주 멈추기">❚❚</button></div></div></header>
+<main>
+<nav id="tabs"></nav>
+<div id="dsk"><button id="dskb" hidden>컴퓨터 앱으로 설치</button><p class="kbh"><b>단축키</b><br>1–8 탭 이동<br>Space 재생 · 정지<br>← → BPM 조절 (Shift ±10)<br>T 탭 템포<br>연습 탭 ← → 한 음씩</p></div>
+
+<section data-t="기초" id="basics">
+<h3 class="bxh3">도레미와 음이름</h3>
+<div class="bxt" id="bxn"></div>
+<div class="bxp" id="bxp"></div>
+<div class="row"><button class="sc2" id="bxpl">▶ 도레미파솔라시도 듣기</button><label class="ck"><input type="checkbox" id="bxbk" checked> 검은 건반 이름</label></div>
+<div class="bxnote"><p><b class="bxw">온음</b> = 반음 2개예요. 도–레처럼 사이에 검은 건반이 하나 있어요.</p><p><b class="bxhf">반음</b> = 바로 옆 건반이에요. 흰 건반끼리 붙어 있는 <b>미–파</b>, <b>시–도</b>만 반음이에요.</p><p>그래서 장음계(도레미파솔라시도)는 <b>온 – 온 – 반 – 온 – 온 – 온 – 반</b>이에요. 건반에서는 바로 옆 건반(검은 건반 포함)이 반음, 하나 건너뛰면 온음이에요.</p><p>♯(샤프)는 반음 올림, ♭(플랫)은 반음 내림이라 C♯과 D♭은 같은 건반이에요.</p></div>
+<h3>손가락 번호</h3>
+<div class="bxnote"><p>양손 모두 <b>엄지가 1번, 새끼손가락이 5번</b>이에요. 오른손은 엄지가 왼쪽, 왼손은 엄지가 오른쪽이라서 같은 도레미파솔을 오른손은 1-2-3-4-5, 왼손은 5-4-3-2-1로 쳐요.</p><p>검은 건반은 2개 묶음과 3개 묶음이 번갈아 나와요. <b>2개 묶음 바로 왼쪽 흰 건반이 도(C)</b>, 3개 묶음 바로 왼쪽이 파(F)예요.</p></div>
+<h3>앉는 자세와 손 모양</h3>
+<div class="bxnote"><ul><li>팔꿈치가 건반 높이와 같거나 살짝 높게 의자를 맞추고, 의자 앞쪽 절반에 앉아요.</li><li>허리는 세우고 어깨는 툭 떨어뜨려요. 양발은 바닥에 둬요.</li><li>손은 무릎 위에 올려 뒀을 때의 <b>둥근 모양</b> 그대로 건반에 올려요. 손끝 살로 누르고, 손톱은 짧게 깎아요.</li><li>엄지는 옆면 끝으로 눌러요. 손목은 팔과 일직선으로 둬요.</li></ul></div>
+<button type="button" class="p" id="bxposeg">3D 손 모양 보기</button>
+<h3>엄지 넘기기</h3>
+<div class="bxnote"><ul><li><b>엄지 밑으로 넣기</b>: 오른손이 올라갈 때 3번(또는 4번) 다음 엄지를 손바닥 밑으로 넣어요. 다장조라면 미(3) 다음 파를 엄지로 눌러요.</li><li><b>손가락 넘기기</b>: 내려올 때는 엄지 다음 3번(또는 4번)을 엄지 위로 넘겨요. 파(1) 다음 미(3)예요.</li><li>왼손은 반대예요. 올라갈 때 넘기고 내려올 때 밑으로 넣어요.</li><li>2번을 칠 때부터 엄지가 미리 따라 들어와야 손목이 튀지 않아요.</li></ul></div>
+<h3>음표와 쉼표</h3>
+<div class="bxtab" id="bxv"></div>
+<div class="bxtree" id="bxtree"></div>
+<p class="bxcap">4/4박자에서 4분음표를 1박으로 셀 때의 길이예요. 한 칸 아래로 갈수록 반씩 짧아져서, 온음표 1개 = 2분음표 2개 = 4분음표 4개 = 8분음표 8개 = 16분음표 16개예요. 쉼표는 같은 길이만큼 소리를 내지 않아요.</p>
+<h3>점음표</h3>
+<div class="bxtab" id="bxd"></div>
+<div class="bxnote"><p>점은 <b>앞 음표 길이의 절반</b>을 더해요. 점이 두 개(겹점)면 절반에 그 절반을 한 번 더 더해요(점점4분음표 = 1 + ½ + ¼ = 1¾박).</p><p><b>붙임줄(타이)</b>은 같은 높이의 두 음을 이어서 한 음처럼 길게 내요. <b>셋잇단음표</b>는 2개 들어갈 자리에 3개를 고르게 넣어요(4분음표 1박 = 8분음표 셋잇단 3개).</p></div>
+<h3>박자표</h3>
+<div class="bxnote"><p>박자표의 <b>위 숫자</b>는 한 마디에 들어가는 박의 수, <b>아래 숫자</b>는 한 박이 되는 음표예요. 4는 4분음표, 8은 8분음표, 2는 2분음표를 뜻해요. 그래서 4/4는 "4분음표가 한 마디에 4개"예요.</p></div>
+<div class="bxts" id="bxts"></div>
+<div class="bxnote"><p><b>홑박자</b>(2/4, 3/4, 4/4)는 한 박이 둘로 나뉘고, <b>겹박자</b>(6/8, 9/8, 12/8)는 한 박(점4분음표)이 셋으로 나뉘어요. 6/8은 8분음표 6개지만 "하나-둘-셋, 둘-둘-셋" 하고 2박으로 세요. ▶를 누르면 강박이 더 크게 울려요.</p></div>
+
+<h3>하루 20분 루틴</h3>
+<div class="rou"><div><b>3분</b><span>연습 탭 <b>손 모양</b>. 손끝이 서 있는지 옆에서 비교해요.</span></div><div><b>5분</b><span>스케일 1개를 한 손씩, 60 BPM 4분음표로. 엄지 넘기는 곳만 따로 5번 해요.</span></div><div><b>4분</b><span>하논 1번을 50%로. 소리 크기를 고르게 맞춰요.</span></div><div><b>5분</b><span>곡 하나를 네 마디씩. 오른손, 왼손, 양손 순서로 해요.</span></div><div><b>3분</b><span>코드표에서 오늘 곡에 나온 코드의 전위를 눌러 봐요.</span></div></div>
+<h3>운지표</h3>
+<p class="bxcap">한 옥타브 올라가는 순서예요. 내려올 때는 거꾸로 쳐요. 줄을 누르면 연습 탭에서 3D 손으로 보여 줘요.</p>
+<label class="fl"><span>종류</span><select id="fttype"></select></label>
+<div class="ftab" id="ftab"></div>
+</section>
+<section data-t="연습" id="practice">
+<div class="seg pseg" id="pmode"><button type="button" data-m="pose">손 모양</button><button type="button" data-m="scale">스케일</button><button type="button" data-m="song">곡 · 하논</button><button type="button" data-m="tone">코드톤</button><button type="button" data-m="comp">컴핑</button><button type="button" data-m="line">재즈 라인</button></div>
+<div class="pwrap" id="pwrap">
+<div class="pst" id="stP"><div id="p3w"><div id="p3" role="img" aria-label="건반을 누르는 3D 손. 끌어서 돌려 보고, 건반을 누르면 소리가 나요."></div><p id="p3no" hidden>이 기기에서는 3D 화면을 켤 수 없어요. 아래 음 목록의 손가락 번호를 보며 연습할 수 있어요.</p>
+<div class="p3v" id="p3v"><button type="button" data-v="player">연주자</button><button type="button" data-v="top">위</button><button type="button" data-v="side">옆</button><button type="button" data-v="corner">비스듬히</button></div><p id="p3msg" role="status" hidden></p></div>
+<button type="button" id="p3f" aria-label="크게 보기">⤢</button></div>
+<div class="phud"><div class="pti"><span id="ptitle"></span><span id="pcount"></span></div><div id="pnow" aria-live="off"></div><p id="pfol" hidden></p></div>
+<div class="pctl"><button type="button" class="ib2" id="pprev" aria-label="앞 음"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M18 5v14L8 12zM5 5h2v14H5z" fill="currentColor"/></svg></button><button type="button" id="pgo"></button><button type="button" class="ib2" id="pnext" aria-label="다음 음"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 5v14l10-7zM17 5h2v14h-2z" fill="currentColor"/></svg></button>
+<div class="pbpm"><button type="button" class="rb2" id="pbm" aria-label="느리게">−</button><div><b id="pbv">72</b><small id="pbn">BPM</small></div><button type="button" class="rb2" id="pbp" aria-label="빠르게">+</button></div></div>
+<div class="pchips" id="pchips"></div>
+</div>
+<div class="prow"><div class="seg" id="prate"><button type="button" data-r=".5">50%</button><button type="button" data-r=".75">75%</button><button type="button" data-r="1" class="on">100%</button></div><button type="button" class="sc2" id="pft" aria-pressed="false">건반 눌러 따라 치기</button></div>
+<div class="seg" id="phand"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div>
+<div class="pform" id="pform"></div>
+<div class="bxnote pdesc" id="pdesc"></div>
+<div class="row ivo ptg" id="ptg"></div>
+<details class="how"><summary>사용법</summary><ul>
+<li><b>▶</b>를 누르면 카운트 인 뒤에 3D 손이 연주해요. 아래 음 목록을 누르면 그 자리부터 시작해요.</li>
+<li><b>◀ ▶ (한 음씩)</b>을 누르면 손이 다음 건반으로 어떻게 옮겨 가는지 천천히 보여 줘요. 엄지를 밑으로 넣는 곳에서 써 봐요.</li>
+<li><b>건반 눌러 따라 치기</b>를 켜면 색칠된 건반을 누를 때까지 손이 기다려요. 양손 음이면 두 음을 다 눌러요.</li>
+<li>3D 화면은 한 손가락으로 끌어 돌리고, 두 손가락으로 벌려 확대해요. <b>옆</b>에서 보면 손목 높이와 손가락 각도가 잘 보여요.</li>
+<li>파란색은 오른손, 주황색은 왼손이에요. 연한 색 건반은 다음에 누를 자리예요.</li>
+</ul></details>
+</section>
+<section data-t="코드표" id="chords">
+<div class="cdr" id="cdr"></div>
+<div class="prow cdq"><label class="fl"><span>코드 종류</span><select id="cdq"></select></label><div class="seg" id="cdh"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div></div>
+<div class="pst" id="stC"></div>
+<div class="cdn" id="cdn"></div>
+<div class="cdt" id="cdt"></div>
+<div class="cgbtn"><button type="button" id="cdp">▶ 한꺼번에</button><button type="button" id="cda">▶ 한 음씩</button></div>
+<h3>전위 고르기</h3>
+<div class="cdi" id="cdi"></div>
+<p class="bxcap">손이 작거나 앞뒤 코드에 따라 다른 손가락이 편할 때도 있어요. 여기 번호는 가장 많이 쓰는 운지예요.</p>
+</section>
+
+<section data-t="반주" id="backing">
+<div class="bkpick"><label class="fl"><span>장르</span><select id="gn"><option value="0">기본</option><option value="bd">발라드</option><option value="m">모달 인터체인지</option><option value="u">악보 진행</option><option value="f">펑크</option><option value="c">시티팝</option></select></label><label class="fl"><span>코드 진행</span><select id="bp"></select></label></div>
+<div id="chart" class="ichart"></div>
+<div class="bnd" id="bnd">
+<p class="bndst" id="bndSt" aria-live="polite"></p>
+<div class="bndg"><label class="bc"><span id="bbpmL"></span><select id="bbpm" aria-label="템포 (BPM)"></select></label><label class="bc"><span id="bnL"></span><select id="bn" aria-label="반복 횟수"></select></label><label class="bc"><span id="bkL"></span><select id="bk" aria-label="키"></select></label></div>
+<label class="bc bcw"><span id="swL"></span><select id="sw" aria-label="스타일"><option value="a">자동 (진행에 맞게)</option><option value="0">팝 (스트레이트)</option><option value=".7">스윙</option><option value="1">셔플</option><option value="p">팝 발라드</option><option value="b">재즈 발라드 스윙</option><option value="s">삼바</option><option value="n">보사노바</option><option value="f">펑크</option><option value="c">시티팝</option></select></label>
+<div class="bndb"><button id="bstop" aria-label="정지하고 처음으로"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="5" y="5" width="14" height="14" rx="2.6" fill="currentColor"/></svg></button><button id="bgo" aria-label="재생"></button><button id="bmxb" aria-label="믹서" aria-expanded="false"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="17" rx="3.5"/><path d="M7 8.5h10M7 12h10M7 15.5h10"/><circle cx="10" cy="8.5" r="1.7" fill="currentColor"/><circle cx="14.5" cy="12" r="1.7" fill="currentColor"/><circle cx="9" cy="15.5" r="1.7" fill="currentColor"/></svg></button></div>
+</div>
+<div class="bmx" id="bmx" hidden>
+<div class="bmr"><span>피아노</span><select id="mxInP" aria-label="피아노 종류"><option value="gp">그랜드 피아노</option><option value="ep">일렉 피아노</option></select><input type="range" id="mxVP" min="0" max="1" step=".01" value="1" aria-label="피아노 볼륨"></div>
+<div class="bmr"><span>베이스</span><select id="mxInB" aria-label="베이스 종류"><option value="ub">콘트라베이스</option><option value="eb">일렉 베이스</option></select><input type="range" id="mxVB" min="0" max="1" step=".01" value="1" aria-label="베이스 볼륨"></div>
+<div class="bmr"><span>드럼</span><select id="mxInD" aria-label="드럼 종류"><option value="br">브러시</option><option value="ac">스틱</option></select><input type="range" id="mxVD" min="0" max="1" step=".01" value="1" aria-label="드럼 볼륨"></div>
+<div class="bmr bmr1"><span>잔향</span><input type="range" id="mxRV" min="0" max="1" step=".01" value=".15" aria-label="잔향"></div>
+<div class="bmr bmr1"><span>카운트 인</span><input type="range" id="mxCT" min="0" max="1" step=".01" value="1" aria-label="카운트 인 볼륨"></div>
+<div class="bmrow"><label class="ck"><input type="checkbox" id="mxExt" checked> 텐션 넣은 보이싱</label><button class="sc2" id="mxReset">스타일에 맞는 악기로</button></div>
+</div>
+<h3>내 반주 파일</h3>
+<p class="bkfh">직접 구한 MP3도 이 진행에 연결해서 틀 수 있어요. ✎에서 코드 차트를 적으면 재생할 때 차트가 따라가요.</p>
+<div class="bkcard" id="bkcard" hidden>
+<div class="bkt"><b id="bkTitle">이 진행의 반주가 아직 없어요</b><small id="bkMeta"></small></div>
+<div class="bkmemo" id="bkMemo" hidden></div>
+<div class="bkpos" id="bkPos"></div>
+<div class="bkprog"><i class="bkab" id="bkABz" hidden></i><input type="range" id="bkSeek" min="0" max="1000" value="0" step="1" aria-label="재생 위치"></div>
+<div class="bktime"><span id="bkCur">0:00</span><span id="bkDur">0:00</span></div>
+<div class="bkctl"><button class="rb2" id="bkBack" aria-label="5초 뒤로">−5초</button><button id="bkgo" aria-label="재생 또는 일시정지"></button><button class="rb2" id="bkFwd" aria-label="5초 앞으로">+5초</button></div>
+<div class="bkopt"><div class="seg" id="bkRate"><button data-r=".5">0.5×</button><button data-r=".75">0.75×</button><button data-r=".9">0.9×</button><button data-r="1" class="on">1×</button></div><button class="sc2" id="bkAB">구간 반복: A 지점 찍기</button></div>
+<p class="bkmsg" id="bkMsg" hidden></p>
+</div>
+<div class="bkl" id="bkList"></div>
+<label class="bkadd" for="bkFile"><input type="file" id="bkFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple>＋ 이 진행에 반주 파일 연결 <small>MP3 · M4A · WAV</small></label>
+<div id="bkShWrap" hidden><h3>앱에 들어 있는 반주 파일</h3><div class="bkl" id="bkShared"></div></div>
+<details class="how"><summary>사용법</summary><ul>
+<li>장르와 코드 진행을 고르고 <b>▶</b>를 누르면 1마디 카운트 인 뒤에 드럼·베이스·피아노 반주가 나와요. 지금 연주하는 마디와 코드가 차트에서 밝게 따라가요.</li>
+<li>파란 칸을 눌러 <b>템포</b>, <b>반복 횟수</b>(∞는 멈출 때까지), <b>키</b>, <b>스타일</b>을 바꿔요. 템포·키·스타일은 연주 중에도 바로 바뀌어요.</li>
+<li><b>❚❚</b>는 일시정지예요. 다시 ▶를 누르면 멈춘 마디부터 카운트 인 후 이어서 나와요. <b>■</b>는 처음으로 돌아가요.</li>
+<li>오른쪽 아래 <b>믹서</b>에서 피아노·베이스·드럼 종류와 볼륨, 잔향, 카운트 인 소리를 조절해요. 스타일을 바꾸면 악기도 그 스타일에 맞게 바뀌어요.</li>
+<li>반복 횟수를 다 돌면 마지막에 으뜸화음으로 끝나요.</li>
+<li><b>내 반주 파일</b>: 직접 구한 MP3를 진행에 연결하거나, ✎에서 <b>코드 차트</b>·BPM·<b>1마디 시작</b>을 적어 두면 재생할 때 차트가 따라가요. <b>코드 자동 찾기 (실험)</b>는 소리를 분석해 코드를 채워 줘요. 구간 반복과 0.5×~1× 속도도 돼요.</li>
+<li>반주를 틀어 둔 채로 다른 탭에 가도 계속 나와요. 화면 위쪽 <b>♪</b> 버튼으로 멈출 수 있어요.</li>
+</ul></details>
+</section>
+<section data-t="초견" id="sight">
+<div class="seg" id="sgm"><button data-m="c" class="on">코드 초견</button><button data-m="m">멜로디 초견</button><button data-m="r">리듬 초견</button></div>
+<div class="row"><select id="sgl"><option value="1">난이도 1 · 쉬움</option><option value="2">난이도 2 · 보통</option><option value="3" selected>난이도 3 · 어려움</option><option value="4">난이도 4 · 매우 어려움</option></select><select id="sgb"><option value="4">4마디</option><option value="8" selected>8마디</option><option value="12">12마디</option><option value="16">16마디</option></select></div>
+<div class="row">BPM <input type="number" id="sgt" value="70" min="30" max="220" inputmode="numeric"><button class="sc2" id="sgnew">🎲 새 문제</button></div>
+<div class="sgst" id="sgst"></div>
+<div id="scp">
+<div class="seg sgx" id="sgx"><button data-x="0" class="on">코드만</button><button data-x="1">섹션 연습</button></div>
+<div id="sgchart" class="ichart"></div>
+<div class="sginfo" id="sgci"></div>
+<button class="p" id="sgcgo">▶ 따라 치기</button>
+<div class="row ivo"><label><input type="checkbox" id="sgcd" checked> 드럼</label><label><input type="checkbox" id="sgcb" checked> 베이스</label><label><input type="checkbox" id="sgcs"> 코드 소리</label><label><input type="checkbox" id="sgcc"> 클릭</label><label><input type="checkbox" id="sgbt" checked> 박자 표시</label></div>
+<div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
+<div class="row"><select id="sgk"><option value="r">진행: 랜덤 기능화성</option><option value="b">진행: 발라드</option></select><select id="sgg"><option value="rock">드럼: 8비트 록</option><option value="funk">드럼: 16비트 펑크</option><option value="shuf">드럼: 셔플</option><option value="swing">드럼: 재즈 스윙</option><option value="bossa">드럼: 보사노바</option><option value="ballad">드럼: 발라드</option></select></div>
+<div class="row"><span class="mut2">끝나면</span><select id="sgce"><option value="n">새 문제로 계속</option><option value="r">같은 문제 반복</option><option value="s">멈춤</option></select></div>
+</div>
+<div id="smp" hidden>
+<div class="row"><select id="sgts"><option value="a">박자 랜덤</option><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="2/4">2/4</option><option value="6/8">6/8</option><option value="5/4">5/4</option></select><label class="ck"><input type="checkbox" id="sgnm"> 음이름·조</label></div>
+<div class="sgmeta" id="sgmi"></div>
+<div class="score" id="score"></div>
+<div class="cgbtn sgplay"><button id="sgmplay">▶ 정답 듣기</button><button id="sgmgo">▶ 따라 치기</button></div>
+<div class="row ivo"><label><input type="checkbox" id="sgmc" checked> 클릭</label><label><input type="checkbox" id="sgma"> 끝나면 새 문제</label></div>
+<div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
+</div>
+<div id="srp" hidden>
+<div class="row"><select id="rts"><option value="a">박자 랜덤</option><option value="4/4" selected>4/4</option><option value="3/4">3/4</option><option value="2/4">2/4</option><option value="6/8">6/8</option><option value="5/4">5/4</option></select><select id="rgv"><option value="rock">드럼: 8비트 록</option><option value="funk">드럼: 16비트 펑크</option><option value="shuf">드럼: 셔플</option><option value="bossa">드럼: 보사노바</option><option value="swing">드럼: 재즈 스윙</option><option value="ballad">드럼: 발라드</option><option value="click">클릭만</option></select></div>
+<div class="sgmeta" id="rmi"></div>
+<div class="score" id="rscore"></div>
+<div class="cgbtn sgplay"><button id="rhplay">▶ 정답 듣기</button><button id="rhgo">▶ 따라 치기</button></div>
+<div class="row ivo"><label><input type="checkbox" id="rdr" checked> 드럼 루프</label><span class="mut2">끝나면</span><select id="rend"><option value="r">같은 문제 반복</option><option value="n">새 문제로 계속</option><option value="s">멈춤</option></select></div>
+<div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
+</div>
+<details class="how"><summary>사용법</summary><ul><li><b>코드 초견</b>: 차트를 보고, 카운트 인 4번 뒤 박자에 맞춰 코드를 쳐요. 드럼과 베이스가 같이 연주해요.</li><li>난이도 1은 3화음, 2는 7th 코드와 세컨더리 도미넌트, 3은 ii–V·텐션·전위 코드·중간 전조까지, 4는 조성 없이 완전 랜덤이에요.</li><li>차트의 코드를 누르면 구성음을 보여줘요. "코드 소리"를 켜면 정답 코드도 같이 들려요.</li><li>마디 아래의 작은 빗금(/)이 박자예요. 코드가 바뀌는 박의 빗금이 더 밝아요. "박자 표시"를 끄면 숨겨져요.</li><li><b>섹션 연습</b>: 몇몇 마디에 밴드가 다 같이 맞추는 리듬(섹션)이 악보로 나와요. 드럼·베이스도 그 리듬대로 쳐요. <b>STOP</b>은 치고 멈추기, <b>HITS</b>는 악센트 맞추기, <b>PUSH</b>는 4박 뒷박(4&amp;)에서 다음 마디 코드를 미리 치고 붙임줄로 이어 가는 당김, <b>3-3-2</b>는 점4분·점4분·4분, <b>Dr. FILL</b>은 드럼 필인 동안 쉬는 마디, <b>HOLD</b>는 늘임표로 길게 끄는 마지막 코드예요.</li><li><b>멜로디 초견</b>: "정답 듣기"는 멜로디까지, "따라 치기"는 클릭과 커서만 나와요. 6/8에서는 BPM이 점4분음표 기준이에요.</li><li><b>리듬 초견</b>: 랜덤 리듬 악보를 보고 드럼 루프에 맞춰 쳐요. "정답 듣기"는 우드블록 소리로 들려줘요. 셔플·재즈 스윙에서는 8분음표를 스윙으로 쳐요.</li></ul></details>
+</section>
+<section data-t="청음" id="ear">
+<div class="seg" id="erm"><button data-m="m" class="on">멜로디 청음</button><button data-m="r">리듬 청음</button></div>
+<div id="emp">
+<div class="row"><select id="emLv"><option value="1">난이도 1 · 쉬움</option><option value="2">난이도 2 · 보통</option><option value="3">난이도 3 · 어려움</option><option value="4">난이도 4 · 아주 어려움</option></select><select id="emNb"><option value="1">1마디</option><option value="2">2마디</option></select></div>
+<div class="row"><span class="mut2">BPM</span><input type="number" id="emBpm" value="80" min="40" max="160" inputmode="numeric"><select id="emTs"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8">6/8</option><option value="a">박자 랜덤</option></select></div>
+<div class="eqcard">
+<div class="eqh"><b id="emKey">Key</b><span id="emStat"></span></div>
+<div class="eslots" id="emSlots"></div>
+<div class="eansw" id="emAnsRow" hidden></div>
+<div class="cgbtn eplay"><button id="emPlay">▶ 문제 듣기</button><button id="emChord">기준 화음</button></div>
+</div>
+<div class="ekb" id="emKb"></div>
+<div class="row ebtns"><button class="sc2" id="emDel">⌫ 지우기</button><button class="p" id="emCheck">확인</button><button class="sc2" id="emGive">정답 보기</button></div>
+<p class="eres" id="emRes"></p>
+<div class="score escore" id="emScore" hidden></div>
+<div class="row ebtns"><button class="sc2" id="emNext">다음 문제 →</button></div>
+<div class="row ivo"><label><input type="checkbox" id="emFirst" checked> 첫 음 알려주기</label><label><input type="checkbox" id="emCi" checked> 카운트 인</label></div>
+<div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
+</div>
+<div id="erp" hidden>
+<div class="row"><select id="erLv"><option value="1">난이도 1 · 쉬움</option><option value="2">난이도 2 · 보통</option><option value="3">난이도 3 · 어려움</option><option value="4">난이도 4 · 아주 어려움</option></select><select id="erNb"><option value="1">1마디</option><option value="2">2마디</option><option value="4" selected>4마디</option><option value="8">8마디</option><option value="16">16마디</option></select></div>
+<div class="row"><span class="mut2">BPM</span><input type="number" id="erBpm" value="80" min="40" max="160" inputmode="numeric"><select id="erTs"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8">6/8</option><option value="a">박자 랜덤</option></select></div>
+<div class="eqcard">
+<div class="eqh"><b>들리는 리듬을 마디마다 골라요</b><span id="erStat"></span></div>
+<div class="cgbtn eplay"><button id="erPlay">▶ 전체 듣기</button><button id="erBarPlay">▶ 이 마디만</button></div>
+<p class="eres" id="erRes"></p>
+</div>
+<div class="epick"><div class="eqh"><b id="erPickH"></b></div><div class="eopts e2" id="erOpts"></div></div>
+<div class="eqh esh"><b>내 답안</b><span id="erFill"></span></div>
+<div class="esheet" id="erSheet"></div>
+<div class="row ebtns"><button class="p" id="erCheck">확인</button><button class="sc2" id="erGive">정답 보기</button><button class="sc2" id="erNext">다음 문제</button></div>
+<div class="row ivo"><label><input type="checkbox" id="erBeat" checked> 박자 클릭</label></div>
+<div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
+</div>
+<details class="how"><summary>사용법</summary><ul>
+<li><b>멜로디 청음</b>: <b>문제 듣기</b>를 누르면 기준 화음(으뜸화음), 카운트 인, 멜로디 순서로 나와요. 들리는 음을 순서대로 건반에서 눌러 칸을 채우고 <b>확인</b>을 눌러요.</li>
+<li>음 높이(음이름)만 맞히면 돼요. 옥타브와 리듬은 채점하지 않고, 확인한 뒤 악보로 정답 리듬까지 보여줘요.</li>
+<li>건반을 누르면 그 음이 나니까, 피아노로 찾아보듯 비교하며 골라도 돼요. 첫 음 알려주기를 끄면 더 어려워져요.</li>
+<li><b>리듬 청음</b>: <b>전체 듣기</b>를 누르면 카운트 인 1마디 뒤에 리듬이 나와요. 위 칸에서 마디마다 보기 네 개 중 들은 리듬을 고르면 다음 마디로 넘어가요. 다 고르고 <b>확인</b>을 누르면 마디별로 채점해요.</li><li>4마디가 기본이고 8마디, 16마디까지 길게 할 수 있어요. 헷갈리는 마디는 아래 답안에서 그 마디를 누르고 <b>이 마디만</b>으로 다시 들어요. 확인한 뒤에는 보기를 눌러 소리를 비교할 수 있어요.</li>
+<li>난이도는 초견과 같아요. 1은 4분·8분·2분음표, 2는 16분음표·점8분·당김음, 3은 셋잇단음표·붙임줄·16분 당김, 4는 쉼표가 많은 싱코페이션까지 나와요.</li>
+</ul></details>
+</section>
+<section data-t="메트로놈" id="tempo">
+<div id="pvM">
+<div class="mhead"><button class="today" id="trks" type="button" aria-label="연습 타이머 탭으로">오늘 0분</button><div class="mhr"><button class="ib" id="snd" aria-label="소리 테스트"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="ib" id="mset" aria-label="메트로놈 설정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div></div>
+<div class="seg mmodes" id="mmodes" hidden></div>
+<div class="mdisp" id="mdisp">
+<div class="msong" id="msong" hidden></div>
+<div class="mbig" id="mbig" hidden><b id="mbigv">80</b><small>BPM</small></div>
+<div class="mbeats" id="dots"></div>
+<div class="msub" id="msub"></div>
+<div class="mdf"><button type="button" id="msndn">기본 비프</button><button type="button" id="maccr">강세 되돌리기</button></div>
+</div>
+<div class="mbpm"><button class="rb" id="bm" aria-label="느리게">−</button><div class="bv"><input id="bpmv" type="number" value="80" min="30" max="240" inputmode="numeric"><small>BPM · <i id="tm">Andante moderato</i></small></div><button class="rb" id="bpl" aria-label="빠르게">+</button></div>
+<input type="range" id="bpr" class="trk" min="30" max="240" value="80" aria-label="템포">
+<div class="mrow3"><button class="chip ic" id="ts" aria-label="박자"></button><button id="mgo" class="mplay" aria-label="시작 또는 정지"></button><button class="chip ic" id="sd" aria-label="음표"></button></div>
+<div class="mrow2"><button class="chip" id="tap">탭 템포</button></div>
+<div class="pop" id="pop" hidden><div class="popg" id="popg"></div><i class="parr" id="parr"></i></div>
+<div class="mpane" id="mpX" hidden>
+<div class="trainer"><button class="trh" id="autoc"><b>스피드 트레이너</b><span id="autos">꺼짐</span></button><div class="row" id="auto" hidden><label class="ck"><input type="checkbox" id="ramp"> 켜기</label> 목표 <input type="number" id="tgt" value="120"> 증가 <input type="number" id="stp" value="5"> 매 <input type="number" id="bars" value="4"> 마디</div></div>
+<div class="trainer"><button class="trh" id="mmc"><b>무음 마디</b><span id="mms">꺼짐</span></button><div class="row" id="mmr" hidden><label class="ck"><input type="checkbox" id="mmOn"> 켜기</label> 소리 <input type="number" id="mmA" min="1" max="16" value="2" inputmode="numeric"> 마디 → 무음 <input type="number" id="mmB" min="1" max="16" value="2" inputmode="numeric"> 마디</div></div>
+<div class="mtrk"><div><small>트래커 · 이번에 연주한 마디와 시간</small><b id="mtrk">0마디 · 0:00</b></div><button class="ib" id="mtrkR" aria-label="트래커 초기화">↺</button></div>
+<p class="mnote">무음 마디를 켜면 정한 마디만큼 클릭이 쉬어요. 그동안 속으로 박을 지키다가 다시 클릭이 나올 때 맞는지 확인해요.</p>
+</div>
+<div class="mpane" id="mpP" hidden>
+<div class="madd"><input id="mpreN" maxlength="40" placeholder="이름 (예: 셔플 96)" aria-label="프리셋 이름"><button class="sc2" id="mpreA">지금 설정 저장</button></div>
+<div class="mlist" id="mpreL"></div>
+</div>
+<div class="mpane" id="mpS" hidden>
+<div class="mnav"><button class="sc2" id="mslPrev">◀ 이전 곡</button><button class="sc2" id="mslNext">다음 곡 ▶</button></div>
+<div class="mlist" id="mslL"></div>
+<div class="madd"><input id="mslN" maxlength="40" placeholder="곡 이름 (예: 오프닝 · 은혜)" aria-label="곡 이름"><button class="sc2" id="mslA">지금 설정으로 추가</button></div>
+<button class="lnk" id="mslU" hidden>고른 곡을 지금 템포·박자로 바꾸기</button>
+</div>
+<div class="mpane" id="mpL" hidden>
+<div class="mnav big"><button class="sc2" id="mstPrev">◀ 이전 곡</button><button class="sc2" id="mstNext">다음 곡 ▶</button></div>
+<p class="mnote">공연 모드에서는 연주하는 동안 화면이 꺼지지 않아요. 곡 순서는 <b>연주목록</b> 모드에서 만들어요.</p>
+</div>
+<details class="how"><summary>사용법</summary><ul>
+<li>박 원을 누르면 그 박의 소리가 <b>강세 → 보통 → 약하게 → 쉼</b> 순서로 바뀌어요. 박자마다 따로 기억해요. <b>강세 되돌리기</b>로 처음대로 돌려요.</li>
+<li>오른쪽 위 <b>설정</b>에서 소리 세트(19가지), 목소리로 박 세기, 볼륨, 쓸 모드를 골라요.</li>
+<li><b>프리셋</b>: 자주 쓰는 템포·박자·음표를 저장해 두고 눌러서 불러와요.</li>
+<li><b>연주목록</b>: 예배나 공연 순서대로 곡과 템포를 넣어 두고 ◀ ▶로 넘겨요.</li>
+<li><b>연습</b>: 스피드 트레이너(마디마다 템포 올리기), 무음 마디, 트래커가 있어요.</li>
+<li><b>공연</b>: 템포를 크게 보여 주고, 연주목록의 곡을 큰 버튼으로 넘겨요. 연주하는 동안 화면이 꺼지지 않아요.</li>
+</ul></details>
+</div>
+</div><div id="log" hidden></div>
+</section>
+<section data-t="타이머" id="timer">
+<div class="pmini" id="pmini"><button class="pmgo" id="pmgo" type="button" aria-label="메트로놈 시작 또는 정지"></button><div class="pmt"><b>메트로놈</b><span><b id="pmb">80</b> BPM</span></div><button class="rb2" id="pmm" type="button" aria-label="느리게">−</button><button class="rb2" id="pmp" type="button" aria-label="빠르게">+</button></div>
+<div class="panel tkp">
+<div class="pli" id="plitems"></div>
+<div class="row" id="plnewrow" hidden><input id="plnewin" maxlength="12" placeholder="새 항목 이름 (예: 페달, 악보 외우기)"><button class="sc2" id="plnewb">추가</button></div>
+<div class="seg"><button id="tkU" class="on">스톱워치</button><button id="tkD">카운트다운</button></div>
+<div class="tkd" id="tkd">00:00</div>
+<div class="tkg" id="tkg" hidden><span>목표</span><input type="number" id="tkm" value="10" min="1" max="600" inputmode="numeric"><span>분</span><span class="qb"><button data-m="5">5</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="30">30</button></span></div>
+<div class="tkb"><i id="tkp"></i></div>
+<div class="tkcat" id="tkcat" hidden></div>
+<input id="plmemo" class="plmemo" maxlength="80" placeholder="메모 (선택) · 예: 바장조 스케일 양손 80 BPM">
+<div class="tkr"><button class="p" id="tkgo">시작</button><button class="sc" id="tksv">저장</button><button class="sc" id="tkrs">리셋</button></div>
+<p class="hint" id="tki"></p>
+</div>
+<h3>연습 정리</h3>
+<div class="plsum">
+<div class="seg" id="plper"><button data-p="1">오늘</button><button data-p="7" class="on">7일</button><button data-p="30">30일</button><button data-p="all">전체</button></div>
+<div class="pltot" id="pltot"></div>
+<div class="plcols" id="plcols"></div>
+<div class="plbars" id="plbars"></div>
+<h4 class="plh">최근 기록</h4>
+<div class="pllist" id="pllist"></div>
+<details class="pladd"><summary>지난 연습 직접 추가</summary><div class="row"><select id="pladdi"></select><input type="number" id="pladdm" min="1" max="600" value="30" inputmode="numeric"><span class="mut2">분</span></div><div class="row"><input type="date" id="pladdd"><button class="sc2" id="pladdb">추가</button></div></details>
+<p class="plnote" id="plnote"></p>
+</div>
+</section>
+</main>
+<div class="msheet" id="msheet" hidden role="dialog" aria-modal="true" aria-label="메트로놈 설정">
+<div class="msh"><button class="msb" id="mshx" aria-label="닫기">‹</button><b>메트로놈 설정</b><span></span></div>
+<div class="msbody">
+<h4>소리 세트</h4><div class="mopt" id="msndL"></div>
+<h4>목소리로 박 세기</h4><div class="mopt" id="mvoxL"></div>
+<p class="mnote">영어로 "one, two, three, four"라고 세요. 8분음표는 "and", 셋잇단음표는 "trip-let", 16분음표는 "e-and-a"로 세요. 아주 빠른 템포에서 쪼갠 박은 소리 세트로 나와요.</p>
+<h4>메트로놈 볼륨</h4><div class="mvolr"><input type="range" id="mvol" min="0" max="1.5" step=".01" aria-label="메트로놈 볼륨"><span id="mvolv"></span></div>
+<h4>인터페이스 모드</h4><div class="mopt" id="mmodeL"></div>
+<p class="mnote" id="mmodeN">켜 둔 모드만 메트로놈 위쪽에 버튼으로 나와요. 하나 이상은 켜 둬야 해요.</p>
+<h4>소리가 안 나요</h4><div class="mopt"><button type="button" id="snd2"><span>스피커 소리 테스트</span><i>▶</i></button></div>
+<p class="mnote">아이폰은 옆면의 무음 스위치를 끄고, 볼륨 버튼으로 미디어 볼륨을 올려 주세요.</p>
+</div></div>
+<script src="lib/three.min.js"></script><script src="lib/hand-data.js"></script>
+<script src="js/core.js"></script><script src="js/hand3d.js"></script><script src="js/theory.js"></script><script src="js/tabs.js"></script><script src="js/practice.js"></script><script src="js/start.js"></script>
+</body></html>
