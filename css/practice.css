@@ -80,3 +80,33 @@ html.noscr,html.noscr body{overflow:hidden}
 #practice .pdesc .mut{text-align:left;margin-left:0}
 @media(max-width:380px){.pctl .ib2{width:40px;height:44px}.pctl .rb2{width:40px;min-width:0}.pctl{gap:5px}.pft small{font-size:12px}.pft{gap:8px;padding:9px 10px}}
 .prw .seg:has(button:nth-child(5)) button{font-size:13px;letter-spacing:-.02em}
+/* ===== 태블릿 · 컴퓨터 ===== */
+.bxsec+.bxsec,.tcol2{margin-top:26px}.bxsec>h3,.tcol2>h3{margin-top:0}
+@media(hover:hover){.shs{scrollbar-width:thin}.shs::-webkit-scrollbar{display:block;height:8px}.shs::-webkit-scrollbar-thumb{background:var(--bd);border-radius:4px}
+ .ptl:hover,.pft:hover,.pch:hover,.ib2:hover,.rb2:hover{border-color:var(--mut)}.prw .seg button:not(.on):hover,.pseg button:not(.on):hover{color:var(--fg)}}
+/* 아이패드 세로: 폭을 넓게 쓰고 손을 크게 */
+@media(min-width:700px){.hdi,main{max-width:900px}.pst{height:clamp(380px,42vh,560px)}.shon .pst{height:clamp(340px,36vh,520px)}.pst,.psheet{margin-left:-24px;margin-right:-24px}.psheet{padding-left:16px}}
+/* 아이패드 가로 · 컴퓨터: 두 칸 */
+@media(min-width:1000px) and (orientation:landscape){
+.hdt{display:flex;align-items:baseline;gap:14px}.hd .hdt h1{font-size:28px}.hd .hdt p{margin:0}
+ :root[data-tab] .hd{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:40px}:root[data-tab] .hd h1{font-size:28px}
+ main,.hdi{box-sizing:border-box;max-width:1000px}.hdi{min-height:36px}main{padding-bottom:24px}
+ body:has(#practice:not([hidden])) :is(main,.hdi),body:has(#chords:not([hidden])) :is(main,.hdi),body:has(#timer:not([hidden])) :is(main,.hdi),body:has(#basics:not([hidden])) :is(main,.hdi){max-width:1440px}
+ #practice:not([hidden]),#chords:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,31%,400px);column-gap:24px;align-items:start;padding-top:16px}
+ #practice>.pseg,#chords>.cdr,#chords>.cdq{grid-column:1/-1}
+ #practice>.pwrap:not(.fs){position:sticky;top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(160px,1fr) min-content min-content min-content;column-gap:20px;height:max(500px,calc(100dvh - 151px));margin-left:-24px;padding-left:24px;grid-row:2/span 2}
+ #practice .pwrap:not(.fs)>:is(.pst,.psheet,.pchips){grid-column:1/-1;min-width:0}#practice .pwrap:not(.fs) .phud{min-height:0;padding:10px 0 4px}#practice .pwrap:not(.fs) .pctl{margin:8px 0 0}#practice .pwrap:not(.fs) .pbpm{margin-left:14px}
+ #practice .pwrap:not(.fs) .pst{height:auto;min-height:160px;border-radius:0 12px 12px 0}.pwrap:not(.fs) .pst,.pwrap:not(.fs) .psheet{margin-right:0}
+ #practice .pside>.pgrp:first-child{margin-top:0;padding-top:4px;border-top:0}#practice>.how{grid-column:2}
+ .pside .pform{display:block}.pside .ptg{grid-template-columns:repeat(3,minmax(0,1fr))}.pside .ptg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #chords>.pst{position:sticky;top:10px;height:max(320px,calc(100dvh - 226px));margin-right:0;border-radius:0 12px 12px 0}.cside .cdi{grid-template-columns:repeat(2,minmax(0,1fr))}.cside .cdn{padding-top:0}
+ #timer:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}#timer>.tcol{grid-row:1/span 2}#timer>.tcol2{grid-column:2;min-width:0}#timer>.tcol+.tcol2{margin-top:0}
+ #basics:not([hidden]){columns:2;column-gap:36px}.bxsec{break-inside:avoid;padding-bottom:24px}.bxsec+.bxsec{margin-top:0}
+ .bnd{bottom:12px}
+}
+/* 낮은 가로 화면(아이패드 가로): 음 목록은 접고 악보로 봐요 */
+@media(min-width:1000px) and (orientation:landscape) and (max-height:880px){.shon .pchips{display:none}#chart .cr{margin-top:1.05em}}
+@media(min-width:700px) and (max-width:1023px){nav#tabs{max-width:868px}}
+/* 아이패드 가로처럼 손 칸이 좁으면 재생 줄을 아래에 따로 */
+@media(min-width:1000px) and (max-width:1299px) and (orientation:landscape){#practice .pwrap:not(.fs)>:is(.phud,.pctl){grid-column:1/-1}#practice .pwrap:not(.fs) .phud{padding:7px 0 0}.pwrap:not(.fs) .pti{display:none}#practice .pwrap:not(.fs) .pnow,#practice .pwrap:not(.fs) #pnow{margin:0;min-height:30px}#practice .pwrap:not(.fs) .pctl{margin:4px 0 0}#practice .pwrap:not(.fs) .pbpm{margin-left:auto}
+ .phud .nh{gap:7px;font-size:16px}.phud #pnow{gap:2px 12px}}
