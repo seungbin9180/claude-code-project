@@ -3,7 +3,7 @@ const PN=(()=>{
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],{OPT}=TH;
 /* ---------- 설정 ---------- */
 const S0={mode:'pose',names:'abc',hand3:true,num:true,hint:true,sound:true,
- ps:{pos:'good',hand:'rh',bpm:60},
+ ps:{pos:'good',hand:'rh',sub:2,bpm:60,metro:true,countin:true,loop:false},
  sc:{type:'major',root:'C',hand:'rh',oct:1,dir:'updown',sub:1,bpm:72,metro:true,countin:true,loop:false},
  sg:{id:'star',han:-1,hand:'both',sec:-1,sub:2,bpm:0,metro:true,countin:true,loop:false},
  ct:{prog:'251maj',root:'C',pat:'1357',rhy:'8',lh:'none',hand:'both',swing:true,metro:true,countin:true,loop:true,bpm:80},
@@ -29,10 +29,10 @@ const POSE={good:['바른 자세','손등이 둥근 아치를 만들고, 손가�
  flat:['손가락을 눕힌 자세','손가락이 펴져서 지문 쪽으로 건반을 눌러요. 소리가 둔해지고 빠른 곡에서 손가락이 엉켜요.',['손등을 조금 올려 아치를 다시 만들어요.','손톱 바로 앞 살이 닿는지 확인해요.']],
  low:['손목이 처진 자세','손목이 건반보다 아래로 내려가면 손가락이 위로 당겨야 해서 팔뚝이 금방 아파요.',['의자를 높여 팔꿈치를 건반 높이에 맞춰요.','손목을 손등과 같은 높이까지 올려요.']],
  high:['손목이 솟은 자세','손목이 높으면 손가락이 찌르듯 떨어져서 소리가 딱딱해지고 팔 무게가 건반에 실리지 않아요.',['어깨 힘을 툭 떨어뜨려요.','손목을 팔뚝과 일직선이 될 때까지 내려요.']]};
-function bPose(){const c=C.ps,A=TH.scaleHands(TH.TY.five,TH.rootOf('C'),1,60,48),ix=[0,1,2,3,4,3,2,1,0],ev=[],hs=c.hand=='both'?['rh','lh']:[c.hand];ix.forEach((j,i)=>hs.forEach(h=>ev.push({t:i*12,d:12,h,notes:[A[h][j]]})));
- for(let t=0;t<108;t+=12)ev.push({t,h:'click',acc:t%48==0});const X=POSE[c.pos];
- return mk({ev,len:108,title:X[0]+' · 다섯 손가락',labels:Object.assign({},...hs.map(h=>Object.fromEntries(A[h].map(x=>[x.m,x.name])))),fing:Object.fromEntries(hs.map(h=>[h,new Map(A[h].map(x=>[x.m,x.f]))])),
-  desc:`<b class="${c.pos=='good'?'good':'bad'}">${c.pos=='good'?'이렇게 해요':'이러면 안 돼요'}</b> ${X[1]}<ul>${X[2].map(x=>`<li>${x}</li>`).join('')}</ul>`})}
+function bPose(){/* 하논 1번을 치며 손 모양을 봐요 */const c=C.ps,o=TH.hanon(0,12/(+c.sub)),ev=[],hs=c.hand=='both'?['rh','lh']:[c.hand],lab={};
+ hs.forEach(h=>o[h].forEach(e=>{ev.push({t:e.t,d:e.d,h,notes:e.notes});e.notes.forEach(n=>lab[n.m]=nm(n.m,false))}));for(let t=0;t<o.len;t+=12)ev.push({t,h:'click',acc:t%48==0});const X=POSE[c.pos];
+ return mk({ev,len:o.len,bar:48,bar0:0,title:'하논 1번 · '+X[0],labels:lab,
+  desc:`<b class="${c.pos=='good'?'good':'bad'}">${c.pos=='good'?'이렇게 해요':'이러면 안 돼요'}</b> ${X[1]}<ul>${X[2].map(x=>`<li>${x}</li>`).join('')}</ul>${c.pos=='good'?`<p><b>하논 1번에서 볼 것</b> ${TH.HANON[0].d} 벌어질 때 손등이 납작해지지 않는지, 4번과 5번이 눕지 않는지 봐요.</p>`:''}`})}
 function bScale(){const c=C.sc,T=TH.TY[c.type]||TH.TY.major,r=TH.rootOf(c.root),pc=TH.rpc(r),five=T.id=='five',oct=five?1:+c.oct,rs=pc<=6?60+pc:48+pc,ls=rs-12*oct,A=TH.scaleHands(T,r,oct,rs,ls),hs=c.hand=='both'?['rh','lh']:[c.hand],n=A.rh.length,up=[...Array(n).keys()],ix=c.dir=='up'?up:c.dir=='down'?up.slice().reverse():up.concat(up.slice(0,-1).reverse()),d=12/(+c.sub),ev=[];
  ix.forEach((j,i)=>hs.forEach(h=>ev.push({t:i*d,d:i==ix.length-1?Math.max(d,12):d,h,notes:[A[h][j]]})));const len=Math.ceil((ix.length*d+(d<12?6:0))/12)*12;for(let t=0;t<len;t+=12)ev.push({t,h:'click',acc:t%48==0});
  const arp=/아르페지오/.test(T.g),title=arp?`${TH.rLabel(r)}${T.sym||''} 아르페지오`:`${TH.rLabel(r)} ${T.n}`;
@@ -120,7 +120,7 @@ const opt=(l,v)=>l.map(([k,n])=>`<option value="${k}"${String(k)==String(v)?' se
 const sel=(k,l,o)=>{const[a,b]=k.split('.');return`<label class="fl"><span>${l}</span><select data-k="${k}">${typeof o=='string'?o:opt(o,C[a][b])}</select></label>`};
 const roots=()=>TH.ROOTS.map(r=>[r[0],TH.rLabel(r)]),HANDS=[['rh',RH],['lh',LH],['both','양손']],PROGS=()=>Object.keys(TH.PROG).map(p=>[p,TH.PROG[p].n]);
 const typeOpts=(v,five)=>[...new Set(TH.TL.map(t=>t[2]))].filter(g=>five||g!='기초').map(g=>`<optgroup label="${g}">${opt(TH.TL.filter(t=>t[2]==g).map(t=>[t[0],t[1]]),v)}</optgroup>`).join('');
-const FORM={pose:()=>`<div class="seg pseg2" data-s="ps.pos">${Object.entries({good:'바른 자세',flat:'눕힘',low:'손목 처짐',high:'손목 솟음'}).map(([k,n])=>`<button type="button" data-v="${k}" class="${C.ps.pos==k?'on':''}">${n}</button>`).join('')}</div>`,
+const FORM={pose:()=>`<div class="seg pseg2" data-s="ps.pos">${Object.entries({good:'바른 자세',flat:'눕힘',low:'손목 처짐',high:'손목 솟음'}).map(([k,n])=>`<button type="button" data-v="${k}" class="${C.ps.pos==k?'on':''}">${n}</button>`).join('')}</div>`+sel('ps.sub','음표',[[1,'4분음표'],[2,'8분음표'],[4,'16분음표']]),
  scale:()=>sel('sc.type','종류',typeOpts(C.sc.type,true))+sel('sc.root','근음',roots())+sel('sc.oct','범위',[[1,'1옥타브'],[2,'2옥타브']])+sel('sc.dir','방향',[['updown','왕복'],['up','올라가기'],['down','내려가기']])+sel('sc.sub','음표',[[1,'4분음표'],[2,'8분음표'],[4,'16분음표']]),
  song:()=>`<label class="fl wide"><span>곡</span><select data-k="song"><optgroup label="곡">${opt(Object.entries(TH.SONGS).map(([k,s])=>['s:'+k,`${s.n} (${s.lv})`]),C.sg.han>=0?'':'s:'+C.sg.id)}</optgroup><optgroup label="하논">${opt(TH.HANON.map((h,i)=>['h:'+i,h.n]),C.sg.han>=0?'h:'+C.sg.han:'')}</optgroup></select></label><label class="fl"><span>구간</span><select data-k="sg.sec">${opt([[-1,'처음부터 끝까지'],...P.secs.map((s,i)=>[i,`${s[0]+1}–${s[1]}마디`])],C.sg.sec)}</select></label>`+(C.sg.han>=0?sel('sg.sub','음표',[[1,'4분음표'],[2,'8분음표'],[4,'16분음표']]):''),
  tone:()=>sel('ct.prog','진행',PROGS())+sel('ct.root','조',roots())+sel('ct.pat','패턴',Object.entries(TH.PATS).map(([k,v])=>[k,v.n]))+sel('ct.rhy','리듬',[['8','8분음표'],['4','4분음표']])+sel('ct.lh','왼손 반주',[['none','없음'],['shell','셸'],['rootless','루트리스']]),
