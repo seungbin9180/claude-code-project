@@ -32,7 +32,7 @@ function draw(host,P,on){el=host;X=[];box=null;el.hidden=!on;if(!on){el.innerHTM
  let g='',top=1e9,bot=-1e9;const lim=(a,b)=>{top=Math.min(top,a);bot=Math.max(bot,b)};
  const mx=h=>Math.max(38,...st[h].filter(p=>!p.rest).map(p=>p.n[p.n.length-1].y)),mn=h=>Math.min(30,...st[h].filter(p=>!p.rest).map(p=>p.n[0].y));
  const sy={};sy[hs[0]]=0;if(hs[1])sy.lh=4*S+Math.max(5.5*S,(30-mn('rh')+mx('lh')-38)*S/2+4.5*S);
- hs.forEach(h=>{const y0=sy[h],yS=s=>y0+(38-s)*S/2,L=st[h];lim(y0-S,y0+5*S);let q='';
+ hs.forEach(h=>{const y0=sy[h],yS=s=>y0+(38-s)*S/2,L=st[h];lim(y0-S,y0+(h=='rh'?6.5:5)*S);let q='';
   /* 꼬리 묶기: 한 박씩, 8분음표만 있으면 두 박씩 */
   const G={};L.forEach(p=>{if(p.rest||!flags(p.d))return;const b=Math.floor(p.t/bar+.001),r=p.t-b*bar;let u=bar==18?18:12;if(bar==48){const h2=b*bar+Math.floor(r/24)*24;if(!L.some(z=>z.t>=h2-.01&&z.t<h2+23.9&&(z.d<6||z.rest)))u=24}const k=b+'|'+u+'|'+Math.floor(r/u);(G[k]=G[k]||[]).push(p)});
   const runs=[];Object.values(G).forEach(a=>{let r=[];a.forEach((p,i)=>{if(i&&Math.abs(a[i-1].t+a[i-1].d-p.t)>.01){runs.push(r);r=[]}r.push(p)});runs.push(r)});

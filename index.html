@@ -57,11 +57,17 @@
 <div class="pbpm"><button type="button" class="rb2" id="pbm" aria-label="느리게">−</button><div><b id="pbv">72</b><small id="pbn">BPM</small></div><button type="button" class="rb2" id="pbp" aria-label="빠르게">+</button></div></div>
 <div class="pchips" id="pchips"></div>
 </div>
-<div class="pcrow"><div class="seg" id="prate"><button type="button" data-r=".5">50%</button><button type="button" data-r=".75">75%</button><button type="button" data-r="1" class="on">100%</button></div><button type="button" class="sc2" id="pft" aria-pressed="false">건반 눌러 따라 치기</button></div>
-<div class="seg" id="phand"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div>
+<div class="pgrp"><h3>연습 고르기</h3>
 <div class="pform" id="pform"></div>
+<div class="prw" id="phandr"><span>손</span><div class="seg" id="phand"><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button><button type="button" data-v="rh">오른손</button></div></div>
+<div class="prw"><span>속도</span><div class="seg" id="prate"><button type="button" data-r=".5">50%</button><button type="button" data-r=".75">75%</button><button type="button" data-r="1" class="on">100%</button></div></div></div>
 <div class="bxnote pdesc" id="pdesc"></div>
-<div class="row ivo ptg" id="ptg"></div>
+<div class="pgrp"><h3>소리 · 재생</h3>
+<div class="ptg" id="ptg"></div>
+<button type="button" class="pft" id="pft" aria-pressed="false"><span><b>건반 눌러 따라 치기</b><small>맞는 건반을 누를 때까지 손이 기다려요</small></span><i></i></button></div>
+<div class="pgrp"><h3>화면에 보이기</h3>
+<div class="ptg" id="ptv"></div>
+<div class="prw"><span>표기</span><div class="seg" id="pnames"><button type="button" data-v="abc">C D E</button><button type="button" data-v="do">도 레 미</button></div></div></div>
 <details class="how"><summary>사용법</summary><ul>
 <li><b>▶</b>를 누르면 카운트 인 뒤에 3D 손이 연주해요. 악보나 아래 음 목록을 누르면 그 자리부터 시작해요.</li>
 <li><b>악보</b>에는 손가락 번호만 나와요. 악보 읽기를 연습할 때는 아래에서 <b>음이름</b>을 꺼 보세요.</li>
