@@ -174,6 +174,6 @@ function ftab(){const s=q('#fttype');if(!s.options.length)s.innerHTML=typeOpts('
 q('#fttype').onchange=ftab;q('#ftab').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.sc.type=q('#fttype').value;C.sc.root=b.dataset.r;C.mode='scale';show(TABI('practice'));setView('player')};
 q('#bxposeg').onclick=()=>{C.mode='pose';show(TABI('practice'));setView('side')};
 goUi();ftab();
-return{chord:(c,i)=>chHands(c,i).o,enter(id){if(id=='practice'){stageTo('#stP');build(true);setView(C.mode=='pose'?'side':vw=='side'?'player':vw)}else if(id=='chords'){stageTo('#stC');chordDraw();setView(vw=='side'?'player':vw)}},
+return{chord:(c,i)=>chHands(c,i).o,busy:()=>playing||follow,enter(id){if(id=='practice'){stageTo('#stP');build(true);setView(C.mode=='pose'?'side':vw=='side'?'player':vw)}else if(id=='chords'){stageTo('#stC');chordDraw();setView(vw=='side'?'player':vw)}},
  leave(){fs(false);stop();anim=null;setFollow(false);if(ok3){P3.time=null;P3.live=false}},key(k){if(k=='ArrowRight')step(1);else if(k=='ArrowLeft')step(-1)},get dbg(){return{P,C,playing,stepI}}}
 })();

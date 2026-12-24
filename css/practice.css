@@ -25,7 +25,7 @@
 .pnm{display:block;font-size:14px;font-weight:600;white-space:nowrap}.pf{font-size:13px;font-weight:700;margin:0 2px;letter-spacing:.06em}.pcn{position:absolute;left:1px;top:-19px;font-size:13px;font-weight:600;color:var(--at);white-space:nowrap}
 .pxm{display:block;font-size:11px;font-weight:600;color:var(--at);white-space:nowrap}
 .pbar{flex:none;align-self:stretch;display:flex;align-items:flex-end;padding:0 2px 2px 5px;border-left:1.5px solid var(--bd);font-style:normal;font-size:11px;color:var(--fg2)}.pbar:first-child{border-left:0}
-.prow{display:flex;gap:8px;align-items:stretch;margin:6px 0 10px}.prow>*{flex:1;margin:0}.prow .sc2{min-height:46px;font-size:14px}.sc2.on{background:var(--a);color:#fff;border-color:var(--a)}
+.pcrow{display:flex;gap:8px;align-items:stretch;margin:6px 0 10px}.pcrow>*{flex:1;margin:0}.pcrow .sc2{min-height:46px;font-size:14px}.sc2.on{background:var(--a);color:#fff;border-color:var(--a)}
 .pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.pform .wide{grid-column:1/-1}.pform select,#cdq,#fttype{min-height:44px}
 .pdesc{line-height:1.6}.pdesc ul{margin:6px 0 0;padding-left:20px}.pdesc .good,.pdesc .bad{display:block;margin-bottom:2px}.pdesc .good{color:light-dark(#1c7a45,#7edb9f)}.pdesc .bad{color:light-dark(#b3261e,#ff9a90)}.pdesc .mut{color:var(--fg2);font-size:13px}
 .ptg{gap:4px 14px}.ptg .ck{min-height:40px}
@@ -49,3 +49,7 @@ html.noscr,html.noscr body{overflow:hidden}
 @media(max-width:560px){.pctl{gap:7px}.ib2{width:44px;height:44px}#pgo{width:58px;height:58px}.pbpm{gap:0}.pbpm>div{min-width:52px}.phud{min-height:66px;padding-top:9px}
  :root[data-tab="2"] .hd,:root[data-tab="4"] .hd{padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:42px}:root[data-tab="2"] .hd h1,:root[data-tab="4"] .hd h1{font-size:27px}:root[data-tab="2"] .hd p,:root[data-tab="4"] .hd p{margin-top:2px}#practice,#chords{padding-top:12px}}
 .plmemo{box-sizing:border-box;width:100%}
+/* 로그인 서버 설정 전 안내 */
+.acoff{padding:12px 14px;margin:0 0 14px;border-radius:14px;background:color-mix(in srgb,#ff9f1c 14%,var(--card));border:1px solid color-mix(in srgb,#ff9f1c 50%,var(--bd))}
+.acoff b{font-size:15px}.acoff p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--fg2)}
+#acBd input:disabled,#acBd button:disabled{opacity:.55;cursor:not-allowed}

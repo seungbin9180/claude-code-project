@@ -1,5 +1,12 @@
 /* 저장 키 앞에 pn.을 붙여 다른 앱과 섞이지 않게 해요 */
-const LS={getItem:k=>localStorage.getItem('pn.'+k),setItem:(k,v)=>localStorage.setItem('pn.'+k,v),removeItem:k=>localStorage.removeItem('pn.'+k)};
+const LSX={getItem:k=>localStorage.getItem('pn.'+k),setItem:(k,v)=>localStorage.setItem('pn.'+k,v),removeItem:k=>localStorage.removeItem('pn.'+k)};
+/* 계정 동기화: 설정이 바뀐 시각을 적어 두고, 다른 기기에서 받아 둔 설정은 앱을 열 때 먼저 적용해요 */
+let csTouched=false;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{csTouched=true},{capture:true,once:true}));
+const CSK=['metro3','earStat','earMode','sgx','cin','ckv'],csSetRaw=LSX.setItem,csMeta=()=>{try{return JSON.parse(LSX.getItem('csMeta')||'{}')||{}}catch(e){return{}}};
+const LS=Object.assign({},LSX,{setItem(k,v){if(!CSK.includes(k))return LSX.setItem(k,v);const old=LSX.getItem(k);LSX.setItem(k,v);
+ if(old!==String(v)&&(old!==null||csTouched))try{const m=csMeta();m[k]=Date.now();LSX.setItem('csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}});
+try{const P=JSON.parse(LSX.getItem('csPend')||'null');if(P&&typeof P=='object'){const m=csMeta();for(const k in P){const x=P[k];if(!CSK.includes(k)||!x||typeof x.v!='string'||(+m[k]||0)>=x.at)continue;LSX.setItem(k,x.v);m[k]=x.at}LSX.setItem('csMeta',JSON.stringify(m));LSX.removeItem('csPend')}}catch(e){}
+const inClaude=()=>{try{return !!(window.claude&&window.claude.use)}catch(e){return false}};
 const N=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let AC,SIL;
@@ -293,28 +300,31 @@ function plNote(x){const e=$('#plnote');if(e)e.textContent=x}
 function plWrite(id,data){if(!plDb||!plBase)return;const ref=plDb.doc(plBase+'/'+id),bad=e=>plNote(e&&e.code=='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 기록을 지워 주세요.':'기록을 서버에 저장하지 못했어요. 이 기기에는 남아 있어요.');
  if(plKind=='fb'){try{ref.set(data).catch(bad)}catch(e){bad(e)}return}plQ=plQ.then(()=>ref.set(data)).catch(e=>plNote(e&&e.code=='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 기록을 지워 주세요.':'기록을 서버에 저장하지 못했어요. 이 기기에는 남아 있어요.'))}
 const plWM=k=>plWrite('log-'+k,{s:PL.logs[k]||[]}),plWI=()=>plWrite('items',{list:PL.items});
-function plPush(x){const k=mKey(x.t);(PL.logs[k]=PL.logs[k]||[]).push(x);PL.logs[k].sort((a,b)=>a.t-b.t);plSaveLocal();plWM(k);}
+function plPush(x){const k=mKey(x.t);(PL.logs[k]=PL.logs[k]||[]).push(x);PL.logs[k].sort((a,b)=>a.t-b.t);plSaveLocal();plWM(k);try{if(typeof acPush=='function'&&ACS)acPush(x)}catch(e){}}
 function plAdd(sec){if(sec<1)return;const me=$('#plmemo');plPush({t:Date.now()-Math.round(sec)*1000,i:plCur,d:Math.round(sec),m:((me&&me.value)||'').trim().slice(0,80)});if(me)me.value='';plRender()}
 function plLoad(){try{const j=JSON.parse(LS.getItem('gpl2')||'null');if(j&&j.logs&&Array.isArray(j.items))PL=j}catch(e){}
  try{if(!LS.getItem('gplmig')){Object.keys(LOG).forEach(k=>{const v=+LOG[k],t=new Date(k+'T12:00:00').getTime();if(v>=30&&!isNaN(t)){const mk=mKey(t);(PL.logs[mk]=PL.logs[mk]||[]).push({t,i:'이전 기록',d:Math.round(v),m:''})}});if(plAll().some(x=>x.i=='이전 기록')&&!PL.items.includes('이전 기록'))PL.items.push('이전 기록');LS.setItem('gplmig','1');plSaveLocal()}}catch(e){}
  if(!PL.items.includes(plCur))plCur=PL.items[0]||'기타';try{$('#pladdd').value=day(new Date())}catch(e){}}
 /* 기록 서버에 붙이기: Claude 안에서는 내 계정 저장소, 밖에서는 로그인한 계정(Firebase).
    처음 붙을 때 이 기기의 기록을 합치고, 그 뒤로는 서버 기록을 따라가요. 다른 계정이 쓰던 기기면 합치지 않아요. */
-function plDetach(){if(plUnsub)try{plUnsub()}catch(e){}plUnsub=null;plDb=null;plBase='';plKind='';plSt={s:'off',at:0};}
+/* 연습 펫 기록도 같은 저장소의 pet 문서에 둬요(js/pet.js) */
+var pRemote=null,pSnapSeen=false,pDbOk=false,pDbT=0,pFresh=false;
+function plDetach(){if(plUnsub)try{plUnsub()}catch(e){}plUnsub=null;plDb=null;plBase='';plKind='';plSt={s:'off',at:0};pDbOk=false;pRemote=null}
 function plAttach(db,base,kind,owner){plDetach();plDb=db;plBase=base;plKind=kind;plSt={s:'wait',at:0};
  let own=null;try{own=LS.getItem('gplOwner')}catch(e){}const fresh=!!own&&own!=owner;
  let first=true;const tmr=setTimeout(()=>{if(plBase==base&&first)plNote('기록 서버에 연결하는 중이에요. 이 기기의 기록을 먼저 보여 드려요.')},10000);
  plUnsub=db.collection(base).onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache||plBase!=base)return;clearTimeout(tmr);plNote('');
-  const logs={};let items=null,setD=null;snap.docs.forEach(d=>{const v=d.data()||{};if(d.id=='set')setD=v;else if(d.id=='items'&&Array.isArray(v.list))items=v.list.filter(x=>typeof x=='string').slice(0,30);else if(/^log-\d{4}-\d{2}$/.test(d.id)&&Array.isArray(v.s))logs[d.id.slice(4)]=v.s.filter(x=>x&&typeof x.t=='number'&&typeof x.d=='number').map(x=>Object.assign({t:x.t,i:String(x.i||'기타'),d:x.d,m:String(x.m||'')},x.man?{man:1}:{}))});
+  const logs={};let items=null,setD=null;snap.docs.forEach(d=>{const v=d.data()||{};if(d.id=='pet'&&typeof v.j=='string')pRemote=v;else if(d.id=='set')setD=v;else if(d.id=='items'&&Array.isArray(v.list))items=v.list.filter(x=>typeof x=='string').slice(0,30);else if(/^log-\d{4}-\d{2}$/.test(d.id)&&Array.isArray(v.s))logs[d.id.slice(4)]=v.s.filter(x=>x&&typeof x.t=='number'&&typeof x.d=='number').map(x=>Object.assign({t:x.t,i:String(x.i||'기타'),d:x.d,m:String(x.m||'')},x.man?{man:1}:{}))});
   const wasFirst=first;
   if(first){first=false;const toW=[];let wI=false;
    if(fresh){if(!items)items=PL_DEF.slice()}
    else{new Set([...Object.keys(logs),...Object.keys(PL.logs)]).forEach(k=>{const a=logs[k]||[],ks=new Set(a.map(x=>x.t+'|'+x.i)),add=(PL.logs[k]||[]).filter(x=>!ks.has(x.t+'|'+x.i));if(add.length){logs[k]=a.concat(add).sort((x,y)=>x.t-y.t);toW.push(k)}});
     if(!items){items=PL.items.slice();wI=true}else PL.items.forEach(x=>{if(!items.includes(x)&&Object.values(logs).flat().some(y=>y.i==x))items.push(x)})}
    setTimeout(()=>{toW.forEach(k=>plWrite('log-'+k,{s:logs[k]}));if(wI)plWI()},0);try{LS.setItem('gplOwner',owner)}catch(e){}}
+  pSnapSeen=true;if(wasFirst)pFresh=fresh;try{if(PET){if(pRemote||!pDbOk||wasFirst&&fresh)pDbMerge(pRemote,wasFirst&&fresh);pRemote=null}}catch(e){}
   PL.logs=logs;PL.items=items&&items.length?items:PL.items;if(!PL.items.includes(plCur))plCur=PL.items[0]||'기타';plSaveLocal();plRender();
-  plSt={s:'ok',at:Date.now()};},
- e=>{clearTimeout(tmr);if(plBase!=base)return;plNote('기록 서버에 연결할 수 없어 이 기기에만 저장해요.');plDb=null;plSt={s:'err',at:0};})}
+  plSt={s:'ok',at:Date.now()};try{if(kind=='fb'&&typeof csMerge=='function')csMerge(setD,wasFirst&&fresh,wasFirst)}catch(e){}try{if(typeof acSyncChanged=='function')acSyncChanged(wasFirst)}catch(e){}},
+ e=>{clearTimeout(tmr);if(plBase!=base)return;plNote('기록 서버에 연결할 수 없어 이 기기에만 저장해요.');plDb=null;plSt={s:'err',at:0};try{if(typeof acSyncChanged=='function')acSyncChanged(false)}catch(x){}})}
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const db=await c.use('db'),user=await c.use('user');if(!db||!user)return;const uid=await user.id();if(!uid)return;plAttach(db,'data/users/'+uid,'claude','c:'+uid)}catch(e){}})();
 function plRender(){const ch=$('#plitems');if(!ch)return;
  ch.innerHTML=PL.items.map(x=>`<button class="plc${x==plCur&&!plEdit?' on':''}" data-n="${esc(x)}"><i style="background:${plCol(x)}"></i>${esc(x)}${plEdit?`<b class="plx" data-x="${esc(x)}">×</b>`:''}</button>`).join('')+(plEdit?'<button class="plc add" id="pldone">완료</button>':'<button class="plc add" id="pled">편집</button>');
@@ -333,7 +343,7 @@ $('#plitems').onclick=e=>{const x=e.target.closest('.plx');if(x){const n=x.datas
  const b=e.target.closest('.plc');if(!b)return;if(b.id=='pled'){plEdit=true;$('#plnewrow').hidden=false;plRender();return}if(b.id=='pldone'){plEdit=false;$('#plnewrow').hidden=true;plRender();return}if(!plEdit){plCur=b.dataset.n;tkSwitch(plCur);plRender();tkDraw()}};
 $('#plnewb').onclick=()=>{const v=$('#plnewin').value.trim().slice(0,12);if(!v||PL.items.includes(v)||PL.items.length>=20)return;PL.items.push(v);plCur=v;tkSwitch(v);$('#plnewin').value='';plSaveLocal();plWI();plRender()};
 $('#plper').onclick=e=>{const b=e.target.closest('button');if(!b)return;plPer=b.dataset.p;$$('#plper button').forEach(x=>x.classList.toggle('on',x==b));plDel=null;plRender()};
-$('#pllist').onclick=e=>{const b=e.target.closest('.pld');if(!b)return;const k=b.dataset.k;if(plDel!=k){plDel=k;plRender();return}const ix=k.indexOf('|'),t=+k.slice(0,ix),i=k.slice(ix+1),mk=mKey(t);PL.logs[mk]=(PL.logs[mk]||[]).filter(x=>!(x.t==t&&x.i==i));plDel=null;plSaveLocal();plWM(mk);plRender()};
+$('#pllist').onclick=e=>{const b=e.target.closest('.pld');if(!b)return;const k=b.dataset.k;if(plDel!=k){plDel=k;plRender();return}const ix=k.indexOf('|'),t=+k.slice(0,ix),i=k.slice(ix+1),mk=mKey(t);PL.logs[mk]=(PL.logs[mk]||[]).filter(x=>!(x.t==t&&x.i==i));try{if(typeof acDelLog=='function'&&ACS)acDelLog(t,i)}catch(e){}plDel=null;plSaveLocal();plWM(mk);plRender()};
 $('#pladdb').onclick=()=>{const v=$('#pladdd').value,mn=Math.max(0,Math.min(600,Math.round(+$('#pladdm').value||0))),i=$('#pladdi').value;if(!v||!mn||!i)return;const t=new Date(v+'T20:00:00').getTime()+Math.floor(Math.random()*60000);if(isNaN(t)||t>Date.now()+864e5){plNote('미래 날짜는 추가할 수 없어요');return}plPush({t,i,d:mn*60,m:'직접 추가',man:1});plNote(v.slice(5).replace('-','/')+' · '+i+' '+mn+'분 추가됨');plRender()};
 function addLog(s){plAdd(s)}
 function showLog(){plRender()}

@@ -1,0 +1,123 @@
+rules_version = '2';
+// 피아노 연습실 보안 규칙. Firebase 콘솔 > Firestore Database > 규칙에 통째로 붙여 넣고 게시해요.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function on() { return request.auth != null; }
+    function user(uid) { return get(/databases/$(db)/documents/users/$(uid)).data; }
+    function owns(aid) { return on() && get(/databases/$(db)/documents/academies/$(aid)).data.owner == me(); }
+    function text(v, n) { return v is string && v.size() <= n; }
+    function same(k) { return !request.resource.data.diff(resource.data).affectedKeys().hasAny(k); }
+    // 순위 카드: 정해진 칸만, 이름은 12자까지, 이번 주 시간은 7일을 넘을 수 없어요
+    function card(c) {
+      return c is map && c.keys().hasOnly(['i','n','w','s','t','k','p','x','u'])
+        && text(c.i, 24) && text(c.n, 12) && text(c.w, 10)
+        && c.s is number && c.s >= 0 && c.s <= 604800;
+    }
+
+    // 계정: 본인만. 역할과 만 14세 미만 여부는 가입한 뒤 바꿀 수 없어요
+    match /users/{uid} {
+      allow get, delete: if on() && me() == uid;
+      allow create: if on() && me() == uid
+        && request.resource.data.role in ['student', 'teacher']
+        && request.resource.data.u14 is bool
+        && text(request.resource.data.name, 30)
+        && request.resource.data.aid == null;
+      allow update: if on() && me() == uid && same(['role', 'u14', 'created'])
+        && text(request.resource.data.name, 30);
+      match /data/{doc} {
+        allow read, write: if on() && me() == uid;
+      }
+    }
+
+    // 친구 코드 → 계정 번호. 목록은 볼 수 없고, 코드를 아는 사람만 찾아요
+    match /fcodes/{code} {
+      allow get: if on();
+      allow create: if on() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == me();
+      allow delete: if on() && resource.data.uid == me();
+    }
+
+    // 친구: 상대의 친구 코드를 알아야 만들 수 있어요
+    match /friends/{id} {
+      allow read, delete: if on() && me() in resource.data.us;
+      allow create: if on() && request.resource.data.us.size() == 2
+        && me() in request.resource.data.us
+        && request.resource.data.us[0] != request.resource.data.us[1]
+        && id == request.resource.data.us[0] + '_' + request.resource.data.us[1]
+        && text(request.resource.data.code, 6)
+        && get(/databases/$(db)/documents/fcodes/$(request.resource.data.code)).data.uid != me()
+        && get(/databases/$(db)/documents/fcodes/$(request.resource.data.code)).data.uid in request.resource.data.us;
+    }
+
+    // 친구 순위 카드: 본인과 친구만 봐요
+    match /pub/{uid} {
+      allow get: if on() && (me() == uid
+        || exists(/databases/$(db)/documents/friends/$(me() + '_' + uid))
+        || exists(/databases/$(db)/documents/friends/$(uid + '_' + me())));
+      allow create, update: if on() && me() == uid
+        && request.resource.data.keys().hasOnly(['c', 'at']) && card(request.resource.data.c);
+      allow delete: if on() && me() == uid;
+    }
+
+    // 전체 순위: 로그인한 사람은 보고, 만 14세 이상이고 끄지 않은 본인만 올려요
+    match /board/{week}/u/{uid} {
+      allow read: if on();
+      allow create, update: if on() && me() == uid
+        && user(uid).u14 == false && user(uid).get('gb', true) != false
+        && request.resource.data.keys().hasOnly(['c', 's', 'at']) && card(request.resource.data.c)
+        && request.resource.data.c.w == week && request.resource.data.s == request.resource.data.c.s;
+      allow delete: if on() && me() == uid;
+    }
+
+    // 학원 코드 → 학원
+    match /codes/{code} {
+      allow get: if on();
+      allow create: if on() && code.matches('^[A-Z0-9]{6}$') && text(request.resource.data.name, 40)
+        && getAfter(/databases/$(db)/documents/academies/$(request.resource.data.aid)).data.owner == me();
+      allow delete: if owns(resource.data.aid);
+    }
+
+    match /academies/{aid} {
+      allow get, delete: if on() && resource.data.owner == me();
+      allow create: if on() && request.resource.data.owner == me() && user(me()).role == 'teacher'
+        && text(request.resource.data.name, 40);
+      allow update: if on() && resource.data.owner == me() && same(['owner']);
+
+      match /members/{uid} {
+        function active() { return get(/databases/$(db)/documents/academies/$(aid)/members/$(uid)).data.status == 'active'; }
+        allow get: if on() && (me() == uid || owns(aid));
+        allow list: if owns(aid);
+        // 학생: 학원 코드를 알아야 신청하고, 늘 '승인 대기'로 시작해요. 만 14세 미만은 보호자 정보가 있어야 해요
+        allow create: if on() && me() == uid
+          && request.resource.data.status == 'pending' && request.resource.data.gOk == false
+          && text(request.resource.data.name, 30)
+          && request.resource.data.u14 == user(uid).u14
+          && (request.resource.data.u14 == false || request.resource.data.guardian is map)
+          && get(/databases/$(db)/documents/codes/$(request.resource.data.code)).data.aid == aid;
+        // 선생님: 승인만. 만 14세 미만은 보호자 동의를 확인해야 승인돼요
+        allow update: if owns(aid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'gOk'])
+          && request.resource.data.status == 'active'
+          && (resource.data.u14 == false || request.resource.data.gOk == true);
+        allow delete: if (on() && me() == uid) || owns(aid);
+
+        match /logs/{id} {
+          allow read, delete: if (on() && me() == uid) || owns(aid);
+          allow create, update: if on() && me() == uid && active()
+            && request.resource.data.keys().hasOnly(['t', 'i', 'd', 'm', 'day', 'man'])
+            && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 86400
+            && text(request.resource.data.i, 40) && text(request.resource.data.m, 200) && text(request.resource.data.day, 10);
+        }
+        match /notes/{id} {
+          allow read, delete: if (on() && me() == uid) || owns(aid);
+          allow create, update: if owns(aid) && text(request.resource.data.text, 1000);
+        }
+        match /tasks/{id} {
+          allow read, delete: if (on() && me() == uid) || owns(aid);
+          allow create, update: if owns(aid) && text(request.resource.data.title, 100);
+        }
+      }
+    }
+  }
+}

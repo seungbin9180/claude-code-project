@@ -56,7 +56,7 @@
 <div class="pbpm"><button type="button" class="rb2" id="pbm" aria-label="느리게">−</button><div><b id="pbv">72</b><small id="pbn">BPM</small></div><button type="button" class="rb2" id="pbp" aria-label="빠르게">+</button></div></div>
 <div class="pchips" id="pchips"></div>
 </div>
-<div class="prow"><div class="seg" id="prate"><button type="button" data-r=".5">50%</button><button type="button" data-r=".75">75%</button><button type="button" data-r="1" class="on">100%</button></div><button type="button" class="sc2" id="pft" aria-pressed="false">건반 눌러 따라 치기</button></div>
+<div class="pcrow"><div class="seg" id="prate"><button type="button" data-r=".5">50%</button><button type="button" data-r=".75">75%</button><button type="button" data-r="1" class="on">100%</button></div><button type="button" class="sc2" id="pft" aria-pressed="false">건반 눌러 따라 치기</button></div>
 <div class="seg" id="phand"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div>
 <div class="pform" id="pform"></div>
 <div class="bxnote pdesc" id="pdesc"></div>
@@ -71,7 +71,7 @@
 </section>
 <section data-t="코드표" id="chords">
 <div class="cdr" id="cdr"></div>
-<div class="prow cdq"><label class="fl"><span>코드 종류</span><select id="cdq"></select></label><div class="seg" id="cdh"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div></div>
+<div class="pcrow cdq"><label class="fl"><span>코드 종류</span><select id="cdq"></select></label><div class="seg" id="cdh"><button type="button" data-v="rh">오른손</button><button type="button" data-v="lh">왼손</button><button type="button" data-v="both">양손</button></div></div>
 <div class="pst" id="stC"></div>
 <div class="cdn" id="cdn"></div>
 <div class="cdt" id="cdt"></div>
@@ -247,10 +247,18 @@
 </section>
 <section data-t="타이머" id="timer">
 <div class="pmini" id="pmini"><button class="pmgo" id="pmgo" type="button" aria-label="메트로놈 시작 또는 정지"></button><div class="pmt"><b>메트로놈</b><span><b id="pmb">80</b> BPM</span></div><button class="rb2" id="pmm" type="button" aria-label="느리게">−</button><button class="rb2" id="pmp" type="button" aria-label="빠르게">+</button></div>
+<div class="acc" id="acCard" hidden></div>
+<div class="petc" id="petc">
+<div class="petv" id="petV" role="button" tabindex="0" aria-label="펫 쓰다듬기"><span class="pettag" id="petTag" aria-hidden="true"></span><div id="petSvg"></div><div class="petsay" id="petSay" aria-live="polite"></div></div>
+<div class="peti"><div class="petr"><span class="prar" id="petRar"></span><span class="petcn" id="petCoin" title="퀘스트로 모은 음표">♪ 0</span></div>
+<b class="petnm" id="petName"></b><div class="petst" id="petStage"></div>
+<div class="petbar"><i id="petBar"></i></div><div class="petx" id="petNext"></div></div>
+</div>
 <div class="panel tkp">
 <div class="pli" id="plitems"></div>
 <div class="row" id="plnewrow" hidden><input id="plnewin" maxlength="12" placeholder="새 항목 이름 (예: 페달, 악보 외우기)"><button class="sc2" id="plnewb">추가</button></div>
 <div class="seg"><button id="tkU" class="on">스톱워치</button><button id="tkD">카운트다운</button></div>
+<div class="tkaway" id="tkAway" hidden><div><b id="tkAwT"></b><span id="tkAwS"></span></div><button type="button" class="p" id="tkAwGo">계속하기</button></div>
 <div class="tkd" id="tkd">00:00</div>
 <div class="tkg" id="tkg" hidden><span>목표</span><input type="number" id="tkm" value="10" min="1" max="600" inputmode="numeric"><span>분</span><span class="qb"><button data-m="5">5</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="30">30</button></span></div>
 <div class="tkb"><i id="tkp"></i></div>
@@ -258,7 +266,20 @@
 <input id="plmemo" class="plmemo" maxlength="80" placeholder="메모 (선택) · 예: 바장조 스케일 양손 80 BPM">
 <div class="tkr"><button class="p" id="tkgo">시작</button><button class="sc" id="tksv">저장</button><button class="sc" id="tkrs">리셋</button></div>
 <p class="hint" id="tki"></p>
+<details class="tkga"><summary>스톱워치 규칙 · 다른 앱 잠그기</summary><ul>
+<li>스톱워치가 도는 동안 다른 앱으로 나가거나 화면이 꺼지면 스톱워치가 멈추고, 그동안은 펫도 자라지 않아요.</li>
+<li>20~30분마다 “아직 연습 중이에요?”가 떠요. 3분 안에 누르지 않으면 멈추고, 창이 뜬 뒤의 시간은 빼요.</li>
+<li>다른 앱을 아예 못 열게 잠그려면 아이폰의 <b>사용법 유도</b>를 써요. 설정 › 손쉬운 사용 › 사용법 유도를 켜고 암호를 정한 뒤, 이 앱에서 측면 버튼(홈 버튼이 있으면 홈 버튼)을 세 번 눌러 시작해요. 끝낼 때도 세 번 누르고 암호를 넣어요. 안드로이드는 설정에서 ‘앱 고정’을 찾아 켜요.</li>
+</ul></details>
 </div>
+<h3>연습 펫</h3>
+<div class="petp">
+<div class="seg" id="petSeg"><button type="button" data-v="q" class="on">퀘스트</button><button type="button" data-v="d">알 뽑기</button><button type="button" data-v="m">내 펫</button><button type="button" data-v="b">도감</button><button type="button" data-v="r">순위</button></div>
+<div id="petQ"></div><div id="petD" hidden></div><div id="petM" hidden></div><div id="petB" hidden></div><div id="petR" hidden></div>
+</div>
+<div class="petmodal" id="petModal" hidden></div>
+<div class="acsh" id="acSh" hidden><div class="acbox" role="dialog" aria-modal="true" aria-labelledby="acT"><div class="acbar"><button type="button" class="acx" id="acBack" aria-label="뒤로" style="visibility:hidden">‹</button><b id="acT">학원</b><button type="button" class="acx" id="acX" aria-label="닫기">✕</button></div><div class="acbd" id="acBd"></div></div></div>
+<div class="petmodal tkchk" id="tkChk" hidden><div class="pmbox" role="dialog" aria-modal="true" aria-labelledby="tkChT"><div class="pmv" id="tkChV"></div><b id="tkChT">아직 연습 중이에요?</b><p>눌러 주면 계속 시간을 쌓을게요.<br><span id="tkChC">3:00</span> 안에 대답이 없으면 스톱워치를 멈춰요.</p><button type="button" class="p" id="tkChY">네, 연습 중이에요</button></div></div>
 <h3>연습 정리</h3>
 <div class="plsum">
 <div class="seg" id="plper"><button data-p="1">오늘</button><button data-p="7" class="on">7일</button><button data-p="30">30일</button><button data-p="all">전체</button></div>
@@ -285,5 +306,5 @@
 <p class="mnote">아이폰은 옆면의 무음 스위치를 끄고, 볼륨 버튼으로 미디어 볼륨을 올려 주세요.</p>
 </div></div>
 <script src="lib/three.min.js"></script><script src="lib/hand-data.js"></script>
-<script src="js/core.js"></script><script src="js/hand3d.js"></script><script src="js/theory.js"></script><script src="js/tabs.js"></script><script src="js/practice.js"></script><script src="js/start.js"></script>
+<script src="firebase-config.js"></script><script src="js/core.js"></script><script src="js/hand3d.js"></script><script src="js/theory.js"></script><script src="js/tabs.js"></script><script src="js/practice.js"></script><script src="js/pet.js"></script><script src="js/account.js"></script><script src="js/start.js"></script>
 </body></html>
