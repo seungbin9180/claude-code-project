@@ -53,3 +53,12 @@ html.noscr,html.noscr body{overflow:hidden}
 .acoff{padding:12px 14px;margin:0 0 14px;border-radius:14px;background:color-mix(in srgb,#ff9f1c 14%,var(--card));border:1px solid color-mix(in srgb,#ff9f1c 50%,var(--bd))}
 .acoff b{font-size:15px}.acoff p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--fg2)}
 #acBd input:disabled,#acBd button:disabled{opacity:.55;cursor:not-allowed}
+/* 악보 */
+.psheet{display:flex;margin:0 -18px;padding:8px 0 4px 8px;border-bottom:1px solid var(--bd);background:var(--card)}.psheet[hidden]{display:none}.psheet svg{display:block;flex:none}
+.shs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.shs::-webkit-scrollbar{display:none}
+.shm text,.shd text{text-anchor:middle;dominant-baseline:central}.sn{fill:var(--fg)}.so{fill:none;stroke:var(--fg);stroke-width:1.7}
+.sf{font-size:12px;font-weight:700}.sf.rh{fill:var(--rh)}.sf.lh{fill:var(--lh)}.shm .sb{font-size:10px;fill:var(--fg2);text-anchor:start}.st{font-weight:700;font-family:Georgia,'Times New Roman',serif;fill:var(--fg)}
+.sh{fill:transparent;cursor:pointer}.sh.cur{fill:color-mix(in srgb,var(--a) 17%,transparent)}.sc{cursor:pointer}.sc.cur .sn{fill:var(--at)}.sc.cur .so{stroke:var(--at)}
+.nonm .pnm,.nonm .pnn{display:none}
+.shon .pst{height:clamp(230px,62vw,400px)}.pwrap.fs .psheet{margin:0 -14px}
+@media(orientation:landscape) and (max-height:520px){.pwrap.fs .psheet{display:none}}

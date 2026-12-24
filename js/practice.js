@@ -2,7 +2,7 @@
 const PN=(()=>{
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],{OPT}=TH;
 /* ---------- 설정 ---------- */
-const S0={mode:'pose',names:'abc',hand3:true,num:true,hint:true,sound:true,
+const S0={mode:'pose',names:'abc',hand3:true,num:true,hint:true,sound:true,sheet:true,nm:true,
  ps:{pos:'good',hand:'rh',sub:2,bpm:60,metro:true,countin:true,loop:false},
  sc:{type:'major',root:'C',hand:'rh',oct:1,dir:'updown',sub:1,bpm:72,metro:true,countin:true,loop:false},
  sg:{id:'star',han:-1,hand:'both',sec:-1,sub:2,bpm:0,metro:true,countin:true,loop:false},
@@ -29,6 +29,8 @@ const POSE={good:['바른 자세','손등이 둥근 아치를 만들고, 손가�
  flat:['손가락을 눕힌 자세','손가락이 펴져서 지문 쪽으로 건반을 눌러요. 소리가 둔해지고 빠른 곡에서 손가락이 엉켜요.',['손등을 조금 올려 아치를 다시 만들어요.','손톱 바로 앞 살이 닿는지 확인해요.']],
  low:['손목이 처진 자세','손목이 건반보다 아래로 내려가면 손가락이 위로 당겨야 해서 팔뚝이 금방 아파요.',['의자를 높여 팔꿈치를 건반 높이에 맞춰요.','손목을 손등과 같은 높이까지 올려요.']],
  high:['손목이 솟은 자세','손목이 높으면 손가락이 찌르듯 떨어져서 소리가 딱딱해지고 팔 무게가 건반에 실리지 않아요.',['어깨 힘을 툭 떨어뜨려요.','손목을 팔뚝과 일직선이 될 때까지 내려요.']]};
+/* 악보 조표: 장조는 근음 그대로, 단조는 3칸 플랫 쪽 */
+const KS={C:0,G:1,D:2,A:3,E:4,B:5,'F#':6,Db:-5,Ab:-4,Eb:-3,Bb:-2,F:-1},ksFor=(r,minor)=>{const n=KS[r[0]]-(minor?3:0);return n<-7?0:n};
 function bPose(){/* 하논 1번을 치며 손 모양을 봐요 */const c=C.ps,o=TH.hanon(0,12/(+c.sub)),ev=[],hs=c.hand=='both'?['rh','lh']:[c.hand],lab={};
  hs.forEach(h=>o[h].forEach(e=>{ev.push({t:e.t,d:e.d,h,notes:e.notes});e.notes.forEach(n=>lab[n.m]=nm(n.m,false))}));for(let t=0;t<o.len;t+=12)ev.push({t,h:'click',acc:t%48==0});const X=POSE[c.pos];
  return mk({ev,len:o.len,bar:48,bar0:0,title:'하논 1번 · '+X[0],labels:lab,
@@ -40,7 +42,7 @@ function bScale(){const c=C.sc,T=TH.TY[c.type]||TH.TY.major,r=TH.rootOf(c.root),
  let tip=`<p><b>${T.iv.map(x=>TH.spellI(r,x[0],x[1])).join(' ')}</b></p><p>${T.desc||''}</p>`;
  if(!five)tip+=hs.map(h=>`<p><b class="${h}">${hn(h)}</b> 4번 손가락: <b>${four(h)}</b><br>올라갈 때 손 옮기는 곳: ${xs(h)}</p>`).join('');
  tip+=`<p class="mut">${T.tbl&&TH.STD[T.tbl][r[0]]?'표준 운지예요.':five?'손을 옮기지 않는 자리예요.':'엄지를 흰 건반에 두고 3·4개씩 묶는 원칙으로 계산한 운지예요. 선생님 운지가 다르면 그쪽을 따라요.'}</p>`;
- return mk({ev,len,title,labels:Object.assign({},...hs.map(h=>Object.fromEntries(A[h].map(x=>[x.m,x.name])))),fing:Object.fromEntries(hs.map(h=>[h,new Map(A[h].map(x=>[x.m,x.f]))])),desc:tip})}
+ return mk({ev,len,ks:ksFor(r,T.iv.some(x=>x[0]==3)&&!T.iv.some(x=>x[0]==4)),title,labels:Object.assign({},...hs.map(h=>Object.fromEntries(A[h].map(x=>[x.m,x.name])))),fing:Object.fromEntries(hs.map(h=>[h,new Map(A[h].map(x=>[x.m,x.f]))])),desc:tip})}
 function bSong(){const c=C.sg;let o,title,desc,clk,fl=false,bar,secs=[];
  if(c.han>=0){const H=TH.HANON[c.han];o=TH.hanon(c.han,12/(+c.sub));title=H.n;desc=H.d+' 올라가는 형태는 원곡대로, 내려오는 형태는 좌우 대칭으로 만들었어요.';clk=12;bar=48}
  else{const s=TH.SONGS[c.id]||TH.SONGS.star;o=TH.parseSong(TH.SONGS[c.id]?c.id:'star');title=s.n+' · '+s.by;desc=s.d;clk=s.clk||12;bar=o.bar}
@@ -48,7 +50,7 @@ function bSong(){const c=C.sg;let o,title,desc,clk,fl=false,bar,secs=[];
  if(c.sec>=secs.length)c.sec=-1;const[a,z]=c.sec>=0?secs[c.sec].map(x=>x*bar):[0,o.len],hs=c.hand=='both'?['rh','lh']:[c.hand],ev=[];
  hs.forEach(h=>o[h].forEach(e=>{if(e.t>=a&&e.t<z)ev.push({t:e.t-a,d:Math.min(e.d,z-e.t),h,notes:e.notes})}));for(let t=0;t<z-a;t+=clk)ev.push({t,h:'click',acc:t%bar==0});
  const lab={};ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,fl)));
- return mk({ev,len:z-a,title:title+(c.sec>=0?` (${secs[c.sec][0]+1}–${secs[c.sec][1]}마디)`:''),labels:lab,bar,bar0:a/bar,secs,desc:`<p>${desc}</p>`})}
+ return mk({ev,len:z-a,title:title+(c.sec>=0?` (${secs[c.sec][0]+1}–${secs[c.sec][1]}마디)`:''),labels:lab,ks:c.han>=0?0:TH.SONGS[TH.SONGS[c.id]?c.id:'star'].key=='G'?1:0,bar,bar0:a/bar,secs,desc:`<p>${desc}</p>`})}
 const hsOf=(c,has)=>c.hand=='both'?has:has.filter(h=>h==c.hand).length?has.filter(h=>h==c.hand):has;
 function bLine(kind){const c=C[kind],r=TH.rootOf(c.root);let notes=[],chs,title,desc;
  if(kind=='ct'){chs=TH.chords(c.prog,r);const pat=TH.PATS[c.pat]||TH.PATS['1357'],step=c.rhy=='8'?1:2;let prev=64;
@@ -60,12 +62,12 @@ function bLine(kind){const c=C[kind],r=TH.rootOf(c.root);let notes=[],chs,title,
  notes.forEach((n,i)=>{const t=TH.sw(n.e,c.swing);all.push({t,d:TH.sw(n.e+n.dur,c.swing)-t,h:'rh',notes:[{m:n.m,f:fs[i]}]})});
  let has=['rh'];if(c.lh!='none'){const V=TH.voiceAll(chs,c.lh);TH.compEvents(chs,V,c.lh=='rootless'?'charleston':'hold',c.swing,all);has=['rh','lh']}
  const hs=hsOf(c,has);all.forEach(e=>{if(hs.includes(e.h))ev.push(e)});const beats=chs.reduce((s,x)=>s+x.beats,0);TH.hatEvents(beats,ev);
- const lab={};ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,chAt(e.t).fl)));return mk({ev,len:beats*12,title,labels:lab,chs,chAt,bar:48,bar0:0,desc:`<p>${desc}</p>`})}
+ const lab={};ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,chAt(e.t).fl)));return mk({ev,len:beats*12,title,labels:lab,ks:/^cyc/.test(c.prog)?0:ksFor(r,!!TH.PROG[c.prog].minor),chs,chAt,bar:48,bar0:0,desc:`<p>${desc}</p>`})}
 const VD={shell:'왼손이 근음과 7도(또는 3도)만 눌러요. 앞 코드에서 가까운 쪽을 골라서 손이 거의 안 움직여요.',rootless:'왼손이 근음을 빼고 3-5-7-9(A형)나 7-9-3-5(B형)를 눌러요. 베이스가 근음을 맡아요.',two:'왼손은 셸, 오른손은 나머지 코드톤과 9·13도를 눌러요.'},RD={hold:'코드 길이만큼 길게 눌러요.',charleston:'1박과 2박 뒤(&)에 눌러요.',push:'다음 코드를 4박 뒤(&)에 미리 눌러요.',offbeat:'2박 뒤(&)와 4박에 짧게 찔러요.',four:'매 박 짧게 눌러요.'};
 function bComp(){const c=C.cp,r=TH.rootOf(c.root),chs=TH.chords(c.prog,r),V=TH.voiceAll(chs,c.voice),all=[],ev=[],chAt=t=>{let k=0;chs.forEach((x,i)=>{if(t>=x.b*12-.01)k=i});return chs[k]};TH.compEvents(chs,V,c.rhy,c.swing,all);
  const hs=hsOf(c,c.voice=='two'?['rh','lh']:['lh']);all.forEach(e=>{if(hs.includes(e.h))ev.push(e)});const beats=chs.reduce((s,x)=>s+x.beats,0);if(c.bass!='none')TH.bassEvents(chs,c.bass,ev);TH.hatEvents(beats,ev);
  const lab={},of=e=>chs[V.findIndex(v=>[v.lh,v.rh].some(x=>x&&x.length==e.notes.length&&x.slice().sort((a,b)=>a-b).every((m,i)=>m==e.notes[i].m)))]||chAt(e.t);ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,of(e).fl)));
- return mk({ev,len:beats*12,title:`${TH.PROG[c.prog].n} · ${TH.rLabel(r)}`,labels:lab,chs,chAt:t=>chAt(c.rhy=='push'?t+4.1:t),bar:48,bar0:0,desc:`<p>${VD[c.voice]} ${RD[c.rhy]}</p>`})}
+ return mk({ev,len:beats*12,title:`${TH.PROG[c.prog].n} · ${TH.rLabel(r)}`,labels:lab,ks:/^cyc/.test(c.prog)?0:ksFor(r,!!TH.PROG[c.prog].minor),chs,chAt:t=>chAt(c.rhy=='push'?t+4.1:t),bar:48,bar0:0,desc:`<p>${VD[c.voice]} ${RD[c.rhy]}</p>`})}
 const BUILD={pose:bPose,scale:bScale,song:bSong,tone:()=>bLine('ct'),comp:bComp,line:()=>bLine('ln')};
 
 /* ---------- 3D 무대 ---------- */
@@ -79,9 +81,9 @@ const XT={thumb:'엄지 밑으로',over:'손가락 넘기기'};
 function chips(){let cn='',bn=-1;q('#pchips').innerHTML=P.steps.map((s,i)=>{const x=s.xrh||s.xlh,c=P.chAt?P.chAt(s.t):null,b=P.bar?Math.floor(s.t/P.bar+1e-6):0;let pre='';if(P.bar&&b!=bn){bn=b;pre=`<i class="pbar">${b+1+(P.bar0||0)}</i>`}
   const cc=c&&c!==cn?`<span class="pcn">${c.name}</span>`:'';cn=c;const names=h=>s[h].notes.map(n=>P.labels[n.m]).join(' '),one=P.steps[0].rh&&P.steps[0].lh&&/^(pose|scale)$/.test(C.mode);
   return pre+`<button type="button" class="pch" data-i="${i}">${cc}${x?`<span class="pxm">${XT[x]}</span>`:''}${['rh','lh'].filter(h=>s[h]).map((h,k)=>`${one&&k?'':`<span class="pnm">${names(h)}</span>`}<span class="pf ${h}">${s[h].notes.map(n=>n.f).join('')}</span>`).join('')}</button>`}).join('')}
-let lastC=null;function mark(i){stepI=i;const el=q(`#pchips [data-i="${i}"]`);if(lastC)lastC.classList.remove('cur');lastC=el;if(el){el.classList.add('cur');const b=q('#pchips'),x=el.offsetLeft-b.offsetLeft-b.clientWidth/2+el.clientWidth/2;b.scrollTo({left:x,behavior:playing&&P3spt()<.02?'auto':'smooth'})}now()}
+let lastC=null;function mark(i){stepI=i;const el=q(`#pchips [data-i="${i}"]`);if(lastC)lastC.classList.remove('cur');lastC=el;if(el){el.classList.add('cur');const b=q('#pchips'),x=el.offsetLeft-b.offsetLeft-b.clientWidth/2+el.clientWidth/2;b.scrollTo({left:x,behavior:playing&&P3spt()<.02?'auto':'smooth'})}SHEET.mark(i,calm.matches);now()}
 function now(){const s=P.steps[stepI];if(!s)return;const c=P.chAt?P.chAt(s.t):null;
- q('#pnow').innerHTML=(c?`<b class="nc">${c.name}</b>`:'')+['lh','rh'].filter(h=>s[h]).map(h=>`<span class="nh ${h}"><em>${hn(h)}</em>${s[h].notes.map(n=>`<span><b>${n.f}</b>${P.labels[n.m]}</span>`).join('')}${s['x'+h]?`<i>${XT[s['x'+h]]}</i>`:''}</span>`).join('');q('#pcount').textContent=`${stepI+1} / ${P.steps.length}`;q('#ptitle').textContent=P.title}
+ q('#pnow').innerHTML=(c?`<b class="nc">${c.name}</b>`:'')+['lh','rh'].filter(h=>s[h]).map(h=>`<span class="nh ${h}"><em>${hn(h)}</em>${s[h].notes.map(n=>`<span><b>${n.f}</b><span class="pnn">${P.labels[n.m]}</span></span>`).join('')}${s['x'+h]?`<i>${XT[s['x'+h]]}</i>`:''}</span>`).join('');q('#pcount').textContent=`${stepI+1} / ${P.steps.length}`;q('#ptitle').textContent=P.title}
 function needSet(){const s=P.steps[stepI];need=new Set(['rh','lh'].filter(h=>s[h]).flatMap(h=>s[h].notes.map(n=>n.m)));needUi()}
 function needUi(){const e=q('#pfol');e.hidden=!follow;if(follow&&need)e.innerHTML=`색칠된 건반을 눌러요: <b>${[...need].sort((a,b)=>a-b).map(m=>P.labels[m]).join(' ')}</b>`}
 
@@ -130,19 +132,19 @@ function build(keep){if(playing)stop();anim=null;P=BUILD[C.mode]();if(!keep||ste
  const h=cfg().hand,has=C.mode=='comp'&&C.cp.voice!='two'||(C.mode=='tone'&&C.ct.lh=='none')||(C.mode=='line'&&C.ln.lh=='none');q('#phand').hidden=has;qa('#phand button').forEach(b=>b.classList.toggle('on',b.dataset.v==h));
  qa('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.m==C.mode));
  const x=cfg(),T=[['metro',/tone|comp|line/.test(C.mode)?'하이햇 2·4':'메트로놈'],['swing','스윙'],['countin','카운트 인'],['loop','반복']].filter(([k])=>k in x);
- q('#ptg').innerHTML=T.map(([k,l])=>`<label class="ck"><input type="checkbox" data-o="${k}"${x[k]?' checked':''}> ${l}</label>`).join('')+[['sound','소리'],['hand3','손 보기'],['num','손가락 번호'],['hint','다음 건반'],['do','도레미']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-g="${k}"${(k=='do'?C.names=='do':C[k])?' checked':''}> ${l}</label>`).join('');
- q('#pdesc').innerHTML=P.desc||'';chips();lastC=null;bpmUi();
+ q('#ptg').innerHTML=T.map(([k,l])=>`<label class="ck"><input type="checkbox" data-o="${k}"${x[k]?' checked':''}> ${l}</label>`).join('')+[['sheet','악보'],['nm','음이름'],['sound','소리'],['hand3','손 보기'],['num','손가락 번호'],['hint','다음 건반'],['do','도레미']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-g="${k}"${(k=='do'?C.names=='do':C[k])?' checked':''}> ${l}</label>`).join('');
+ q('#pdesc').innerHTML=P.desc||'';chips();SHEET.draw(q('#psheet'),P,C.sheet);q('#pwrap').classList.toggle('nonm',!C.nm);q('#pwrap').classList.toggle('shon',C.sheet);lastC=null;bpmUi();
  if(ok3&&where=='#stP'){P3.time=null;P3.live=false;P3.opt({hand:C.hand3,num:C.num,hint:C.hint,posture:C.mode=='pose'?C.ps.pos:'good'});P3.spt=P3spt();P3.load({hands:P.kf,labels:P.labels,fing:P.fing,snap:true})}
  rest();if(follow)needSet();save()}
 q('#pmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=C.mode;C.mode=b.dataset.m;setFollow(false);build();if(C.mode=='pose')setView('side');else if(was=='pose')setView('player')};
 q('#phand').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg().hand=b.dataset.v;build();setView(vw)};
 q('#pform').addEventListener('change',e=>{const k=e.target.dataset.k,v=e.target.value;if(!k)return;if(k=='song'){const[a,b]=v.split(':');if(a=='s'){C.sg.id=b;C.sg.han=-1}else C.sg.han=+b;C.sg.sec=-1;C.sg.bpm=0}else{const[a,b]=k.split('.');C[a][b]=typeof S0[a][b]=='number'?+v:v;if(k=='ln.prog')C.ln.line=0}build()});
 q('#pform').addEventListener('click',e=>{const b=e.target.closest('[data-v]'),s=b&&b.closest('[data-s]');if(!s)return;C.ps.pos=b.dataset.v;build(true)});
-q('#ptg').onchange=e=>{const o=e.target.dataset.o,g=e.target.dataset.g,v=e.target.checked;if(o){cfg()[o]=v;save();if(o=='swing')build();return}if(g=='do'){C.names=v?'do':'abc';OPT.names=C.names;build(true);chordDraw();ftab();return}C[g]=v;save();if(ok3)P3.opt({hand:C.hand3,num:C.num,hint:C.hint})};
+q('#ptg').onchange=e=>{const o=e.target.dataset.o,g=e.target.dataset.g,v=e.target.checked;if(o){cfg()[o]=v;save();if(o=='swing')build();return}if(g=='do'){C.names=v?'do':'abc';OPT.names=C.names;build(true);chordDraw();ftab();return}C[g]=v;save();if(g=='sheet'||g=='nm'){build(true);return}if(ok3)P3.opt({hand:C.hand3,num:C.num,hint:C.hint})};
 q('#pgo').onclick=play;q('#pprev').onclick=()=>step(-1);q('#pnext').onclick=()=>step(1);q('#pft').onclick=()=>setFollow(!follow);
 q('#pbm').onclick=()=>setBpm3(BPM()-4);q('#pbp').onclick=()=>setBpm3(BPM()+4);
 q('#prate').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(playing)reT();rate=+b.dataset.r;if(playing&&ok3)P3.spt=P3spt();qa('#prate button').forEach(x=>x.classList.toggle('on',x==b));bpmUi()};
-q('#pchips').onclick=e=>{const b=e.target.closest('.pch');if(!b)return;if(playing)stop();stepI=+b.dataset.i;const s=P.steps[stepI];if(C.sound)['lh','rh'].forEach(h=>s[h]&&s[h].notes.forEach(x=>piano(x.m,ac().currentTime+.02,1,.17)));if(ok3){anim=null;P3.time=null;P3.live=false}rest();if(follow)needSet()};
+q('#psheet').onclick=q('#pchips').onclick=e=>{const b=e.target.closest('.pch,.sh,.sc');if(!b)return;if(playing)stop();stepI=+b.dataset.i;const s=P.steps[stepI];if(C.sound)['lh','rh'].forEach(h=>s[h]&&s[h].notes.forEach(x=>piano(x.m,ac().currentTime+.02,1,.17)));if(ok3){anim=null;P3.time=null;P3.live=false}rest();if(follow)needSet()};
 q('#p3v').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 const fs=v=>{const w=q('#pwrap');w.classList.toggle('fs',v);document.documentElement.classList.toggle('noscr',v);q('#p3f').setAttribute('aria-label',v?'크게 보기 닫기':'크게 보기');q('#p3f').textContent=v?'✕':'⤢'};
 q('#p3f').onclick=()=>fs(!q('#pwrap').classList.contains('fs'));addEventListener('keydown',e=>{if(e.key=='Escape')fs(false)});
