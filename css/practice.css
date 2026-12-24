@@ -79,3 +79,4 @@ html.noscr,html.noscr body{overflow:hidden}
 .ptg.four{grid-template-columns:repeat(4,minmax(0,1fr))}.ptg.four .ptl{font-size:12.5px}.ptg.four .ptl:has(:checked)::after{right:7px;top:6px}
 #practice .pdesc .mut{text-align:left;margin-left:0}
 @media(max-width:380px){.pctl .ib2{width:40px;height:44px}.pctl .rb2{width:40px;min-width:0}.pctl{gap:5px}.pft small{font-size:12px}.pft{gap:8px;padding:9px 10px}}
+.prw .seg:has(button:nth-child(5)) button{font-size:13px;letter-spacing:-.02em}

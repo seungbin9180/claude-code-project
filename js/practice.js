@@ -7,12 +7,13 @@ const S0={mode:'pose',names:'abc',hand3:true,num:true,hint:true,sound:true,sheet
  sc:{type:'major',root:'C',hand:'rh',oct:1,dir:'updown',sub:1,bpm:72,metro:true,countin:true,loop:false},
  sg:{id:'star',han:-1,hand:'both',sec:-1,sub:2,bpm:0,metro:true,countin:true,loop:false},
  ct:{prog:'251maj',root:'C',pat:'1357',rhy:'8',lh:'none',hand:'both',swing:true,metro:true,countin:true,loop:true,bpm:80},
- cp:{prog:'251maj',root:'C',voice:'rootless',rhy:'charleston',bass:'walk',hand:'both',swing:true,metro:true,countin:true,loop:true,bpm:100},
+ cp:{prog:'251maj',root:'C',voice:'rootless',inv:'auto',rhy:'charleston',rh:'tone',pat:'1357',note:'8',bass:'walk',hand:'both',swing:true,metro:true,countin:true,loop:true,bpm:100},
  ln:{prog:'251maj',root:'C',line:0,lh:'shell',hand:'both',swing:true,metro:true,countin:true,loop:true,bpm:80},
  cd:{root:'C',q:'M',inv:0,hand:'rh'}};
 const C=JSON.parse(JSON.stringify(S0));
 const load=o=>{for(const k in o){if(!(k in S0))continue;if(typeof S0[k]=='object'){if(o[k]&&typeof o[k]=='object')for(const j in o[k])if(j in S0[k]&&typeof o[k][j]==typeof S0[k][j])C[k][j]=o[k][j]}else if(typeof o[k]==typeof S0[k])C[k]=o[k]}};
 try{const n=localStorage.getItem('pianoApp3');load(JSON.parse(n||localStorage.getItem('pianoApp2')||'{}'))}catch(e){}
+if(C.cp.voice=='two'){C.cp.voice='rootless';C.cp.rh='tone'}/* 예전 '양손' 보이싱은 오른손 '화음'으로 옮겼어요 */
 const save=()=>{try{localStorage.setItem('pianoApp3',JSON.stringify(C))}catch(e){}};
 const KEY={pose:'ps',scale:'sc',song:'sg',tone:'ct',comp:'cp',line:'ln'};if(!KEY[C.mode])C.mode='pose';
 const cfg=()=>C[KEY[C.mode]];OPT.names=C.names;
@@ -63,11 +64,32 @@ function bLine(kind){const c=C[kind],r=TH.rootOf(c.root);let notes=[],chs,title,
  let has=['rh'];if(c.lh!='none'){const V=TH.voiceAll(chs,c.lh);TH.compEvents(chs,V,c.lh=='rootless'?'charleston':'hold',c.swing,all);has=['rh','lh']}
  const hs=hsOf(c,has);all.forEach(e=>{if(hs.includes(e.h))ev.push(e)});const beats=chs.reduce((s,x)=>s+x.beats,0);TH.hatEvents(beats,ev);
  const lab={};ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,chAt(e.t).fl)));return mk({ev,len:beats*12,title,labels:lab,ks:/^cyc/.test(c.prog)?0:ksFor(r,!!TH.PROG[c.prog].minor),chs,chAt,bar:48,bar0:0,desc:`<p>${desc}</p>`})}
-const VD={shell:'왼손이 근음과 7도(또는 3도)만 눌러요. 앞 코드에서 가까운 쪽을 골라서 손이 거의 안 움직여요.',rootless:'왼손이 근음을 빼고 3-5-7-9(A형)나 7-9-3-5(B형)를 눌러요. 베이스가 근음을 맡아요.',two:'왼손은 셸, 오른손은 나머지 코드톤과 9·13도를 눌러요.'},RD={hold:'코드 길이만큼 길게 눌러요.',charleston:'1박과 2박 뒤(&)에 눌러요.',push:'다음 코드를 4박 뒤(&)에 미리 눌러요.',offbeat:'2박 뒤(&)와 4박에 짧게 찔러요.',four:'매 박 짧게 눌러요.'};
-function bComp(){const c=C.cp,r=TH.rootOf(c.root),chs=TH.chords(c.prog,r),V=TH.voiceAll(chs,c.voice),all=[],ev=[],chAt=t=>{let k=0;chs.forEach((x,i)=>{if(t>=x.b*12-.01)k=i});return chs[k]};TH.compEvents(chs,V,c.rhy,c.swing,all);
- const hs=hsOf(c,c.voice=='two'?['rh','lh']:['lh']);all.forEach(e=>{if(hs.includes(e.h))ev.push(e)});const beats=chs.reduce((s,x)=>s+x.beats,0);if(c.bass!='none')TH.bassEvents(chs,c.bass,ev);TH.hatEvents(beats,ev);
- const lab={},of=e=>chs[V.findIndex(v=>[v.lh,v.rh].some(x=>x&&x.length==e.notes.length&&x.slice().sort((a,b)=>a-b).every((m,i)=>m==e.notes[i].m)))]||chAt(e.t);ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,of(e).fl)));
- return mk({ev,len:beats*12,title:`${TH.PROG[c.prog].n} · ${TH.rLabel(r)}`,labels:lab,ks:/^cyc/.test(c.prog)?0:ksFor(r,!!TH.PROG[c.prog].minor),chs,chAt:t=>chAt(c.rhy=='push'?t+4.1:t),bar:48,bar0:0,desc:`<p>${VD[c.voice]} ${RD[c.rhy]}</p>`})}
+const VD={shell:'왼손이 근음과 7도(또는 3도)만 눌러요. 앞 코드에서 가까운 쪽을 골라서 손이 거의 안 움직여요.',rootless:'왼손이 근음을 빼고 3-5-7-9(A형)나 7-9-3-5(B형)를 눌러요. 베이스가 근음을 맡아요.',chord:'왼손은 셸, 오른손은 나머지 코드톤과 9·13도를 눌러요. 노래나 다른 악기를 반주할 때 써요.'},RD={hold:'코드 길이만큼 길게 눌러요.',charleston:'1박과 2박 뒤(&)에 눌러요.',push:'다음 코드를 4박 뒤(&)에 미리 눌러요.',offbeat:'2박 뒤(&)와 4박에 짧게 찔러요.',four:'매 박 짧게 눌러요.'};
+const RHD={none:'오른손은 쉬고 왼손만 익혀요.',tone:'오른손은 그 코드의 코드톤을 쳐요. 코드가 바뀌면 가장 가까운 자리로 옮겨 가요.',scale:'오른손은 코드마다 맞는 스케일을 한 번 올라가고, 다음 코드에서 내려와요.',mel:'오른손은 3도와 7도를 잇는 멜로디를 쳐요. 코드가 바뀔 때 반음이나 온음으로 이어지는 곳을 들어 봐요.'};
+const INVD={'0':'3음이 맨 아래인 자리(3-5-7-9, A형)','1':'5음이 맨 아래인 자리(5-7-9-3)','2':'7음이 맨 아래인 자리(7-9-3-5, B형)','3':'9음이 맨 아래인 자리(9-3-5-7)'};
+/* 코드마다 오른손이 칠 스케일 */
+const CSC={maj7:['장조',()=>TH.TY.major.iv],m7:['도리안',()=>TH.TY.dor.iv],'7':['믹솔리디안',()=>TH.TY.mix.iv],'7b9':['프리지안 도미넌트',()=>[[0],[1],[4],[5],[7],[8],[10]]],m7b5:['로크리안',()=>TH.TY.loc.iv],m6:['가락단음계',()=>TH.TY.mel.iv],dim7:['디미니시드',()=>TH.TY.dimwh.iv]};
+/* 루트리스 전위: k번째 음부터 쌓아요 */
+const rotA=(c,k)=>{const A=TH.QV[c.q].A;return A.slice(k).concat(A.slice(0,k).map(x=>x+12)).map(x=>x+c.pc)},lift=(v,lo)=>{const d=Math.ceil((lo-v[0])/12)*12;return v.map(x=>x+d)};
+/* 오른손 줄: 왼손과 겹치지 않는 높이에서, 앞 음과 가까운 옥타브로 */
+function rhLine(chs,c,all){const o=[];let prev=74;chs.forEach((ch,i)=>{const t0=ch.b*12,t1=t0+ch.beats*12,L8=ch.beats*2,Q=TH.QV[ch.q],top=Math.max(59,...all.filter(e=>e.h=='lh'&&e.t<t1-.01&&e.t+e.d>t0+.01).flatMap(e=>e.notes.map(n=>n.m)));let alts;
+  if(c.rh=='mel'){const d=ch.beats>=4?[3,1,4]:[2,2],mk=a=>d.map((x,j)=>[a[j],x]);alts=ch.beats>=4?[mk([Q.t3,Q.ct[2],Q.t7]),mk([Q.t7,Q.ct[2],Q.t3])]:[mk([Q.t3,Q.t7]),mk([Q.t7,Q.t3])]}
+  else{const st=c.note=='8'?1:2,n=L8/st;let sq;if(c.rh=='scale'){const a=CSC[ch.q][1]().map(x=>x[0]).concat(12);sq=i%2?a.slice().reverse():a}
+   else{const pt=TH.PATS[c.pat]||TH.PATS['1357'],od=pt.o||(i%2?[3,2,1,0,1,2,3,4]:[0,1,2,3,4,3,2,1]);sq=(n<=4?od.slice(0,4):od).map(k=>Q.ct[k])}
+   while(sq.length<n)sq=sq.concat(sq.slice(0,-1).reverse());alts=[sq.slice(0,n).map(x=>[x,st])]}
+  let best=null;alts.forEach(a=>{for(let b=ch.pc+48;b<=ch.pc+96;b+=12){const ms=a.map(x=>b+x[0]);if(Math.min(...ms)<=top)continue;const cost=Math.abs(ms[0]-prev)+Math.max(0,Math.max(...ms)-88)*3;if(!best||cost<best.c)best={c:cost,ms,a}}});
+  let e=ch.b*2;best.ms.forEach((m,j)=>{const d=best.a[j][1],t=TH.sw(e,c.swing);o.push({t,d:TH.sw(e+d,c.swing)-t,h:'rh',m});e+=d});prev=best.ms[best.ms.length-1]});
+ const f=TH.lineFingers(o.map(x=>x.m));return o.map((x,i)=>({t:x.t,d:x.d,h:'rh',notes:[{m:x.m,f:f[i]}]}))}
+function bComp(){const c=C.cp,r=TH.rootOf(c.root),chs=TH.chords(c.prog,r),two=c.rh=='chord',inv=!two&&c.voice=='rootless'?c.inv:'auto',cyc=inv=='cycle',all=[],ev=[],cyP=/^cyc/.test(c.prog),minor=!!TH.PROG[c.prog].minor,chAt=t=>{let k=0;chs.forEach((x,i)=>{if(t>=x.b*12-.01)k=i});return chs[k]};
+ if(cyc)chs.forEach(ch=>{let v=[0,1,2,3].map(k=>lift(rotA(ch,k),47)).sort((a,b)=>a[0]-b[0]);for(let i=0;i<ch.beats;i++)all.push({t:(ch.b+i)*12,d:12,h:'lh',leg:.9,notes:TH.chordF(v[i%4],'lh')})});
+ else{const V=inv!='auto'?chs.map(ch=>({lh:lift(rotA(ch,+inv),47),rh:null})):TH.voiceAll(chs,two?'two':c.voice);TH.compEvents(chs,V,c.rhy,c.swing,all)}
+ if(c.rh!='none'&&!two)all.push(...rhLine(chs,c,all));
+ const hs=hsOf(c,c.rh=='none'?['lh']:['rh','lh']);all.forEach(e=>{if(hs.includes(e.h))ev.push(e)});const beats=chs.reduce((s,x)=>s+x.beats,0);if(c.bass!='none')TH.bassEvents(chs,c.bass,ev);TH.hatEvents(beats,ev);
+ const lab={},pu=c.rhy=='push'&&!cyc;ev.forEach(e=>e.notes&&e.notes.forEach(n=>lab[n.m]=nm(n.m,chAt(e.t).fl)));if(!cyP&&!minor)TH.scaleHands(TH.TY.major,r,1,60+TH.rpc(r),48+TH.rpc(r)).rh.forEach(x=>{for(const m in lab)if((m-x.m)%12==0)lab[m]=x.name});
+ let d=`<p>${two?VD.chord:inv=='auto'?VD[c.voice]:cyc?'왼손이 한 박마다 같은 코드를 전위로 바꿔 올라가요. 네 자리를 모두 익히면 어느 높이에서든 가까운 자리를 고를 수 있어요.':'왼손을 '+INVD[inv]+'로만 눌러요. 코드가 바뀌어도 모양이 같아서 손이 자리를 외워요.'} ${cyc?'':RD[c.rhy]}</p>`;
+ if(!two)d+=`<p>${RHD[c.rh]}</p>`;if(!two&&c.voice=='rootless'&&inv!='auto'&&chs.some(x=>x.q=='7'))d+='<p class="mut">7 코드는 5음 대신 13음을 써요. 재즈에서 흔히 쓰는 소리예요.</p>';
+ if(c.rh=='scale'&&!cyP){const seen=new Set();d+=`<p>${chs.filter(x=>!seen.has(x.name)&&seen.add(x.name)).map(x=>`<b>${x.name}</b> ${nm(x.pc,x.fl)} ${CSC[x.q][0]}`).join('<br>')}</p>`}
+ return mk({ev,len:beats*12,title:`${TH.PROG[c.prog].n} · ${TH.rLabel(r)}`,labels:lab,ks:cyP?0:ksFor(r,minor),chs,chAt:t=>chAt(pu?t+4.1:t),bar:48,bar0:0,desc:d})}
 const BUILD={pose:bPose,scale:bScale,song:bSong,tone:()=>bLine('ct'),comp:bComp,line:()=>bLine('ln')};
 
 /* ---------- 3D 무대 ---------- */
@@ -129,13 +151,13 @@ const FORM={pose:()=>pick('ps.pos','자세',[['good','바르게'],['flat','눕�
  scale:()=>sel('sc.type','종류',typeOpts(C.sc.type,true))+sel('sc.root','근음',roots())+pick('sc.oct','범위',[[1,'1옥타브'],[2,'2옥타브']])+pick('sc.dir','방향',[['up','올라가기'],['updown','왕복'],['down','내려가기']])+pick('sc.sub','음표',SUB),
  song:()=>`<label class="prw"><span>곡</span><select data-k="song"><optgroup label="곡">${opt(Object.entries(TH.SONGS).map(([k,s])=>['s:'+k,`${s.n} (${s.lv})`]),C.sg.han>=0?'':'s:'+C.sg.id)}</optgroup><optgroup label="하논">${opt(TH.HANON.map((h,i)=>['h:'+i,h.n]),C.sg.han>=0?'h:'+C.sg.han:'')}</optgroup></select></label><label class="prw"><span>구간</span><select data-k="sg.sec">${opt([[-1,'처음부터 끝까지'],...P.secs.map((s,i)=>[i,`${s[0]+1}–${s[1]}마디`])],C.sg.sec)}</select></label>`+(C.sg.han>=0?pick('sg.sub','음표',SUB):''),
  tone:()=>sel('ct.prog','진행',PROGS())+sel('ct.root','조',roots())+sel('ct.pat','패턴',Object.entries(TH.PATS).map(([k,v])=>[k,v.n]))+pick('ct.rhy','음표',[['4','4분'],['8','8분']])+pick('ct.lh','반주',LHB),
- comp:()=>sel('cp.prog','진행',PROGS())+sel('cp.root','조',roots())+pick('cp.voice','보이싱',[['shell','셸'],['rootless','루트리스'],['two','양손']])+sel('cp.rhy','리듬',[['hold','길게'],['charleston','찰스턴'],['push','앤티시페이션'],['offbeat','2&·4'],['four','4비트']])+pick('cp.bass','베이스',[['none','없음'],['two','2비트'],['walk','워킹']]),
+ comp:()=>{const c=C.cp,two=c.rh=='chord',rl=!two&&c.voice=='rootless';return sel('cp.prog','진행',PROGS())+sel('cp.root','조',roots())+(two?'':pick('cp.voice','왼손',[['shell','셸'],['rootless','루트리스']]))+(rl?sel('cp.inv','전위',[['auto','자동 (가까운 자리로)'],['cycle','전위 차례로 올라가기'],['0','3-5-7-9 (A형)'],['1','5-7-9-3'],['2','7-9-3-5 (B형)'],['3','9-3-5-7']]):'')+(rl&&c.inv=='cycle'?'':sel('cp.rhy','리듬',[['hold','길게'],['charleston','찰스턴'],['push','앤티시페이션'],['offbeat','2&·4'],['four','4비트']]))+pick('cp.rh','오른손',[['none','없음'],['tone','코드톤'],['scale','스케일'],['mel','멜로디'],['chord','화음']])+(c.rh=='tone'?sel('cp.pat','패턴',Object.entries(TH.PATS).map(([k,v])=>[k,v.n])):'')+(/tone|scale/.test(c.rh)?pick('cp.note','음표',[['4','4분'],['8','8분']]):'')+pick('cp.bass','베이스',[['none','없음'],['two','2비트'],['walk','워킹']])},
  line:()=>sel('ln.prog','진행',TH.LINEPROGS.map(p=>[p,TH.PROG[p].n]))+sel('ln.root','조',roots())+sel('ln.line','라인',TH.LINES[C.ln.prog].map((l,i)=>[i,`${l.n} (${l.lv})`]))+pick('ln.lh','반주',LHB)};
 /* 켜고 끄는 버튼 그림 */
 const TI={metro:'<path d="M8.5 4h7l3 16h-13z"/><path d="M12 15l5-8"/>',countin:'<circle cx="12" cy="12" r="8.5"/><path d="M10.5 9.5L12.5 8v8"/>',loop:'<path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/>',swing:'<circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M9 17V6l10-2v11"/>',sound:'<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',sheet:'<path d="M3 6h18M3 10h18M3 14h18M3 18h18"/><ellipse cx="11" cy="14" rx="2.300" ry="1.700" fill="currentColor"/><path d="M13.300 14V4"/>',nm:'<path d="M4 18l4.500-12L13 18M5.600 14h5.800"/><path d="M20 11.500a3 3 0 1 0 0 4.500"/>',hand3:'<path d="M8 12.500V6a1.500 1.500 0 0 1 3 0v5-6.500a1.500 1.500 0 0 1 3 0V11 6a1.500 1.500 0 0 1 3 0v8.500a6 6 0 0 1-6 6c-3 0-4.300-1.600-5.600-4L4 13.500a1.500 1.500 0 0 1 2.500-1.600z"/>',num:'<circle cx="7" cy="12" r="4.500"/><circle cx="17" cy="12" r="4.500"/><path d="M6.300 10.800L7.300 10v4M15.700 10.600c1-1.200 2.800-.2 2 1.200L15.700 14h2.700"/>',hint:'<rect x="3.500" y="4" width="17" height="16" rx="1.500"/><path d="M9.200 4v16M14.800 4v16"/><path d="M15 12h5.500v8H15z" fill="currentColor"/>'};
 const tile=(at,k,l,on)=>`<label class="ptl"><input type="checkbox" data-${at}="${k}"${on?' checked':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg><span>${l}</span></label>`;
 function build(keep){if(playing)stop();anim=null;P=BUILD[C.mode]();if(!keep||stepI>=P.steps.length)stepI=0;q('#pform').innerHTML=FORM[C.mode]();
- const h=cfg().hand,has=C.mode=='comp'&&C.cp.voice!='two'||(C.mode=='tone'&&C.ct.lh=='none')||(C.mode=='line'&&C.ln.lh=='none');q('#phandr').hidden=has;qa('#phand button').forEach(b=>b.classList.toggle('on',b.dataset.v==h));
+ const h=cfg().hand,has=C.mode=='comp'&&C.cp.rh=='none'||(C.mode=='tone'&&C.ct.lh=='none')||(C.mode=='line'&&C.ln.lh=='none');q('#phandr').hidden=has;qa('#phand button').forEach(b=>b.classList.toggle('on',b.dataset.v==h));
  qa('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.m==C.mode));
  const x=cfg(),T=[['metro',/tone|comp|line/.test(C.mode)?'하이햇 2·4':'메트로놈'],['swing','스윙'],['countin','카운트'],['loop','반복']].filter(([k])=>k in x);
  q('#ptg').innerHTML=tile('g','sound','피아노',C.sound)+T.map(([k,l])=>tile('o',k,l,x[k])).join('');q('#ptg').classList.toggle('four',T.length==3);
